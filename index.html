@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>精聴トレーナー</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#6C63FF"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0F1117;color:#F0F0F8;font-family:'Inter',sans-serif;min-height:100vh}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#2E3248;border-radius:2px}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+input,textarea{font-family:'Inter',sans-serif}
+textarea{resize:vertical}
+.header{padding:14px 20px;border-bottom:1px solid #2E3248;display:flex;align-items:center;gap:12px;background:#1A1D27;position:sticky;top:0;z-index:10}
+.main{padding:24px 20px;max-width:720px;margin:0 auto}
+.btn{border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-block}
+.btn-accent{background:#6C63FF;color:#fff}
+.btn-teal{background:#1DB58A;color:#fff}
+.btn-coral{background:#E8533A;color:#fff}
+.btn-amber{background:#F0A500;color:#000}
+.btn-ghost{background:transparent;border:1px solid #2E3248;color:#8A8FA8}
+.btn-block{width:100%;padding:14px 0;border-radius:12px;font-size:15px}
+.btn:disabled{background:#22263A;color:#555A72;cursor:not-allowed;opacity:.6}
+.card{background:#22263A;border-radius:12px;padding:16px 18px;border:1px solid #2E3248}
+.section-label{font-size:12px;color:#555A72;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.input{width:100%;background:#22263A;border:1px solid #2E3248;border-radius:8px;padding:10px 14px;color:#F0F0F8;font-size:14px;outline:none}
+.input:focus{border-color:#6C63FF}
+.tab-btn{padding:6px 14px;border-radius:20px;border:1px solid #2E3248;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;background:#22263A;color:#8A8FA8}
+.tab-btn.active-accent{background:#6C63FF;color:#fff;border-color:#6C63FF}
+.tab-btn.active-teal{background:#1DB58A;color:#fff;border-color:#1DB58A}
+.tab-btn.active-coral{background:#E8533A;color:#fff;border-color:#E8533A}
+.tab-btn.active-amber{background:#F0A500;color:#000;border-color:#F0A500}
+.progress-bar{height:4px;background:#2E3248;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:#6C63FF;border-radius:2px;transition:width .3s}
+.stat-card{flex:1;background:#22263A;border-radius:10px;padding:12px 14px;border:1px solid #2E3248}
+.stat-label{font-size:11px;color:#555A72;margin-bottom:4px}
+.stat-value{font-size:22px;font-weight:600}
+.sentence-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.sentence-row:hover{background:#22263A}
+.sentence-row.active{background:#22263A;border-color:#2E3248}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:#555A72}
+.dot.ok{background:#1DB58A}
+.dot.ng{background:#E8533A}
+.shadow-row{border:1px solid #2E3248;border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .15s;margin-bottom:8px}
+.shadow-row.active{background:#22263A;border-color:#8B85FF}
+.shadow-num{width:24px;height:24px;border-radius:50%;background:#1A1D27;border:1px solid #2E3248;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#555A72;flex-shrink:0}
+.shadow-num.active{background:#6C63FF;border-color:#8B85FF;color:#fff}
+.analysis-box{margin-top:10px;padding:10px 12px;background:#1A1D27;border-radius:8px;border-left:3px solid #F0A500}
+.error{font-size:13px;color:#E8533A;margin-top:6px}
+.info-box{background:#22263A;border-radius:10px;padding:14px;border:1px solid #2E3248;font-size:13px;color:#8A8FA8;line-height:1.7}
+.gap-8{gap:8px}
+.gap-10{gap:10px}
+.gap-12{gap:12px}
+.gap-16{gap:16px}
+.gap-18{gap:18px}
+.gap-20{gap:20px}
+.flex{display:flex}
+.flex-col{display:flex;flex-direction:column}
+.flex-1{flex:1}
+.wrap{flex-wrap:wrap}
+.items-center{align-items:center}
+.mb-6{margin-bottom:6px}
+.mb-8{margin-bottom:8px}
+.mb-10{margin-bottom:10px}
+.mb-12{margin-bottom:12px}
+.mb-16{margin-bottom:16px}
+.mb-20{margin-bottom:20px}
+.mb-24{margin-bottom:24px}
+.mb-28{margin-bottom:28px}
+.mt-6{margin-top:6px}
+.mt-8{margin-top:8px}
+.mt-10{margin-top:10px}
+.mt-12{margin-top:12px}
+.text-muted{color:#555A72}
+.text-secondary{color:#8A8FA8}
+.text-primary{color:#F0F0F8}
+.text-teal{color:#1DB58A}
+.text-coral{color:#E8533A}
+.text-accent{color:#6C63FF}
+.text-amber{color:#F0A500}
+.text-accentLight{color:#8B85FF}
+.f11{font-size:11px}
+.f12{font-size:12px}
+.f13{font-size:13px}
+.f14{font-size:14px}
+.f15{font-size:15px}
+.f17{font-size:17px}
+.f20{font-size:20px}
+.f22{font-size:22px}
+.fw500{font-weight:500}
+.fw600{font-weight:600}
+.lh17{line-height:1.7}
+.lh18{line-height:1.8}
+.center{text-align:center}
+.hidden{display:none}
+.badge{font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px}
+.yt-wrap{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.yt-wrap iframe,.yt-inner{position:absolute;top:0;left:0;width:100%;height:100%}
+audio{width:100%;filter:invert(.8) hue-rotate(180deg)}
+.ng-label{font-size:11px;color:#E8533A;font-weight:600;padding-top:3px;flex-shrink:0}
+.step-dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
+.history-item{background:#22263A;border-radius:12px;padding:16px 18px;border:1px solid #2E3248;display:flex;align-items:center;gap:14px;margin-bottom:10px;cursor:pointer}
+.history-item:hover{border-color:#6C63FF}
+.status-badge{font-size:11px;padding:2px 8px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+// ── Storage ───────────────────────────────────────────────────
+const LS = {
+  get: (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+const getSessions = () => LS.get("seichou_sessions", []);
+const saveSessions = (s) => LS.set("seichou_sessions", s.slice(0, 50));
+const saveSession = (s) => {
+  const all = getSessions();
+  const i = all.findIndex(x => x.id === s.id);
+  if (i >= 0) all[i] = s; else all.unshift(s);
+  saveSessions(all);
+};
+const deleteSession = (id) => saveSessions(getSessions().filter(s => s.id !== id));
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+// ── API ───────────────────────────────────────────────────────
+async function callClaude(prompt) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ model:"claude-sonnet-4-6", max_tokens:2000, messages:[{role:"user",content:prompt}] })
+  });
+  const d = await r.json();
+  return d.content?.[0]?.text ?? "";
+}
+
+async function googleTTS(text, key, voice, speed=1.0) {
+  const r = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${key}`, {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ input:{text}, voice:{languageCode:"en-US",name:voice}, audioConfig:{audioEncoding:"MP3",speakingRate:speed} })
+  });
+  const d = await r.json();
+  if (!d.audioContent) throw new Error(d.error?.message || "TTS失敗");
+  const bytes = Uint8Array.from(atob(d.audioContent), c => c.charCodeAt(0));
+  return URL.createObjectURL(new Blob([bytes], {type:"audio/mp3"}));
+}
+
+async function whisper(file, key) {
+  const f = new FormData();
+  f.append("file", file); f.append("model","whisper-1"); f.append("language","en");
+  const r = await fetch("https://api.openai.com/v1/audio/transcriptions", {
+    method:"POST", headers:{Authorization:`Bearer ${key}`}, body:f
+  });
+  const d = await r.json();
+  if (!d.text) throw new Error(d.error?.message || "Whisper失敗");
+  return d.text;
+}
+
+function splitSentences(t) {
+  return t.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>2);
+}
+
+function extractYtId(url) {
+  const m = url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+// ── YouTube Player ────────────────────────────────────────────
+let ytPlayer = null;
+function initYT(videoId, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const doInit = () => {
+    if (ytPlayer) { ytPlayer.destroy(); ytPlayer = null; }
+    ytPlayer = new window.YT.Player(container, {
+      videoId, playerVars:{rel:0,modestbranding:1},
+    });
+  };
+  if (window.YT && window.YT.Player) { doInit(); }
+  else {
+    window.__ytCb = doInit;
+    if (!document.getElementById("yt-sdk")) {
+      const s = document.createElement("script");
+      s.id = "yt-sdk"; s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+    window.onYouTubeIframeAPIReady = () => window.__ytCb?.();
+  }
+}
+function setYtRate(r) { try { ytPlayer?.setPlaybackRate?.(r); } catch {} }
+
+// ── State ─────────────────────────────────────────────────────
+const state = {
+  view: "home", // home | settings | session
+  gcpKey: LS.get("gcp_key",""),
+  oaiKey: LS.get("oai_key",""),
+  // session
+  sessionId: null, sessionTitle: "",
+  sourceMode: "generate",
+  youtubeUrl: "", videoId: "", audioUrl: "",
+  topic: "生物学", customTopic: "", level: "TOEFL 80-90", duration: "1分",
+  voice: "en-US-Neural2-F", speed: 1.0,
+  script: "",
+  step: 1, // 1=入力 2=精聴 3=分析 4=シャドーイング
+  sentences: [], currentIdx: 0,
+  results: {}, ngList: [], analysisMap: {},
+  shadowIdx: 0, shadowMode: "ng", playRate: 1.0,
+  // ui
+  generating: false, ttsLoading: false, whisperLoading: false, captionLoading: false,
+  error: "",
+};
+
+function setState(patch) {
+  Object.assign(state, patch);
+  render();
+}
+
+// ── Auto-save ─────────────────────────────────────────────────
+function autoSave() {
+  if (!state.sessionId) return;
+  const ok = Object.values(state.results).filter(v=>v==="ok").length;
+  const ng = Object.values(state.results).filter(v=>v==="ng").length;
+  const total = state.sentences.length;
+  saveSession({
+    id: state.sessionId, title: state.sessionTitle || "無題",
+    script: state.script, sentences: state.sentences,
+    results: state.results, ngList: state.ngList, analysisMap: state.analysisMap,
+    videoId: state.videoId, step: state.step,
+    okCount: ok, ngCount: ng, total,
+    accuracy: total ? Math.round((ok/total)*100) : null,
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+// ── Actions ───────────────────────────────────────────────────
+function startNew() {
+  Object.assign(state, {
+    view:"session", sessionId:newId(), sessionTitle:"",
+    sourceMode:"generate", youtubeUrl:"", videoId:"", audioUrl:"",
+    script:"", step:1, sentences:[], currentIdx:0,
+    results:{}, ngList:[], analysisMap:{}, shadowIdx:0, shadowMode:"ng",
+    generating:false, ttsLoading:false, whisperLoading:false, captionLoading:false, error:"",
+  });
+  render();
+}
+
+function resumeSession(s) {
+  Object.assign(state, {
+    view:"session", sessionId:s.id, sessionTitle:s.title||"",
+    script:s.script||"", sentences:s.sentences||[],
+    results:s.results||{}, ngList:s.ngList||[], analysisMap:s.analysisMap||{},
+    videoId:s.videoId||"", audioUrl:"", step:s.step||1,
+    shadowIdx:0, error:"",
+  });
+  render();
+  if (s.videoId) setTimeout(()=>initYT(s.videoId,"yt-container"),300);
+}
+
+async function generateAudio() {
+  const t = state.topic === "自由入力" ? state.customTopic : state.topic;
+  if (!t) return setState({error:"トピックを入力してください"});
+  const dmap = {"30秒":"4-6","1分":"8-10","2分":"16-20","3分":"24-30"};
+  const lmap = {
+    "TOEFL 60-70":"intermediate, simple vocabulary, short sentences",
+    "TOEFL 80-90":"upper-intermediate, academic vocabulary, varied sentence structure",
+    "TOEFL 100+":"advanced, complex academic English, TOEFL iBT style",
+    "ネイティブ":"native speaker level, natural speech patterns, idiomatic expressions",
+  };
+  setState({generating:true, error:""});
+  try {
+    const raw = await callClaude(`Generate a natural English listening passage for TOEFL practice.\nTopic: ${t}\nLevel: ${lmap[state.level]}\nLength: ${dmap[state.duration]} sentences spoken aloud in about ${state.duration}\nStyle: Academic lecture or documentary narration. Flowing prose only.\nReturn ONLY the English text.`);
+    const cleaned = raw.trim();
+    state.script = cleaned;
+    state.sessionTitle = t;
+    state.generating = false;
+    if (state.gcpKey) {
+      state.ttsLoading = true; render();
+      const url = await googleTTS(cleaned, state.gcpKey, state.voice, state.speed);
+      state.audioUrl = url; state.ttsLoading = false;
+    }
+    render(); autoSave();
+  } catch(e) { setState({generating:false, ttsLoading:false, error:"生成エラー: "+e.message}); }
+}
+
+async function loadYoutube() {
+  const id = extractYtId(state.youtubeUrl);
+  if (!id) return setState({error:"有効なYouTube URLを入力してください"});
+  setState({videoId:id, error:"", captionLoading:true, sessionTitle:state.youtubeUrl});
+  render();
+  setTimeout(()=>initYT(id,"yt-container"),300);
+  try {
+    const r = await fetch(`https://yt-transcript-api.vercel.app/api/transcript?videoId=${id}&lang=en`);
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    state.script = d.map(x=>x.text).join(" ").replace(/\[.*?\]/g,"").trim();
+  } catch { state.error = "字幕を自動取得できませんでした。手動で入力してください。"; }
+  state.captionLoading = false; render();
+}
+
+async function handleFile(file) {
+  state.audioUrl = URL.createObjectURL(file);
+  state.sessionTitle = file.name.replace(/\.[^.]+$/,"");
+  state.script = ""; state.error = "";
+  if (state.oaiKey) {
+    state.whisperLoading = true; render();
+    try { state.script = await whisper(file, state.oaiKey); }
+    catch(e) { state.error = "文字起こしエラー: "+e.message; }
+    state.whisperLoading = false;
+  }
+  render();
+}
+
+function goListen() {
+  const s = splitSentences(state.script);
+  if (!s.length) return setState({error:"スクリプトが空です"});
+  setState({sentences:s, currentIdx:0, results:{}, step:2});
+  autoSave();
+}
+
+function mark(v) {
+  state.results[state.currentIdx] = v;
+  if (state.currentIdx < state.sentences.length - 1) state.currentIdx++;
+  render(); autoSave();
+}
+
+function goAnalysis() {
+  state.ngList = state.sentences.filter((_,i)=>state.results[i]==="ng");
+  state.shadowIdx = 0; state.step = 3;
+  render(); autoSave();
+}
+
+async function analyze(sent, idx) {
+  if (state.analysisMap[idx]) return;
+  state.analysisMap[idx] = "loading"; render();
+  const r = await callClaude(`英語リスニング学習者向けに、以下の英文が聞き取りにくい理由を日本語で簡潔に解説してください（100字以内）。音変化・短縮・脱落・連結など具体的に。\n\n"${sent}"`);
+  state.analysisMap[idx] = r; render(); autoSave();
+}
+
+async function speakSentence(sent) {
+  if (!state.gcpKey) return;
+  try { new Audio(await googleTTS(sent, state.gcpKey, state.voice, 0.85)).play(); } catch {}
+}
+
+// ── Render helpers ────────────────────────────────────────────
+function h(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  if (attrs) Object.entries(attrs).forEach(([k,v])=>{
+    if (k.startsWith("on") && typeof v==="function") el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k==="className") el.className = v;
+    else if (k==="style" && typeof v==="object") Object.assign(el.style, v);
+    else el.setAttribute(k, v);
+  });
+  children.flat(Infinity).forEach(c=>{
+    if (c==null||c===false) return;
+    el.appendChild(typeof c==="string"||typeof c==="number" ? document.createTextNode(String(c)) : c);
+  });
+  return el;
+}
+function div(cls, ...children) { return h("div",{className:cls},...children); }
+function span(cls, text) { const e=document.createElement("span"); e.className=cls; e.textContent=text; return e; }
+function p(cls, text) { const e=document.createElement("p"); e.className=cls; e.textContent=text; return e; }
+function btn(cls, text, onclick, disabled=false) {
+  const e=document.createElement("button");
+  e.className="btn "+cls; e.textContent=text; e.onclick=onclick; e.disabled=disabled; return e;
+}
+function input(cls, placeholder, value, oninput, type="text") {
+  const e=document.createElement("input");
+  e.className=cls; e.placeholder=placeholder; e.value=value||""; e.type=type;
+  e.oninput=oninput; return e;
+}
+function textarea(cls, placeholder, value, oninput) {
+  const e=document.createElement("textarea");
+  e.className=cls; e.placeholder=placeholder; e.value=value||""; e.rows=5;
+  e.oninput=oninput; return e;
+}
+
+// ── Step indicator ────────────────────────────────────────────
+function stepIndicator() {
+  const steps = ["入力","精聴","分析","シャドー"];
+  const wrap = div("flex items-center gap-10");
+  steps.forEach((label,i)=>{
+    const si = i+1;
+    const isActive = state.step===si, isDone = state.step>si;
+    const dot = div("step-dot");
+    dot.style.background = isActive?"#6C63FF":isDone?"#1DB58A":"#22263A";
+    dot.style.border = `1.5px solid ${isActive?"#8B85FF":isDone?"#1DB58A":"#2E3248"}`;
+    dot.style.color = (isActive||isDone)?"#fff":"#555A72";
+    dot.textContent = isDone?"✓":String(si);
+    const lbl = span("f11", label);
+    lbl.style.color = state.step>=si?"#8A8FA8":"#555A72";
+    const grp = div("flex items-center gap-10");
+    grp.style.gap="4px";
+    grp.appendChild(dot); grp.appendChild(lbl);
+    wrap.appendChild(grp);
+    if (i<steps.length-1) {
+      const line=document.createElement("div");
+      line.style.cssText=`width:10px;height:1px;background:${state.step>si?"#1DB58A":"#2E3248"}`;
+      wrap.appendChild(line);
+    }
+  });
+  return wrap;
+}
+
+// ── Player ────────────────────────────────────────────────────
+function playerBlock() {
+  const wrap = div("card flex-col gap-10");
+  wrap.style.gap="10px"; wrap.style.display="flex"; wrap.style.flexDirection="column";
+  if (state.videoId) {
+    const ytWrap = div("yt-wrap");
+    const inner = h("div",{className:"yt-inner",id:"yt-container"});
+    ytWrap.appendChild(inner);
+    wrap.appendChild(ytWrap);
+    setTimeout(()=>initYT(state.videoId,"yt-container"),100);
+  } else if (state.audioUrl) {
+    const a = document.createElement("audio");
+    a.src = state.audioUrl; a.controls = true; wrap.appendChild(a);
+  }
+  const rateWrap = div("flex items-center gap-10");
+  rateWrap.style.gap="8px";
+  rateWrap.appendChild(span("f12 text-muted","速度："));
+  [0.75,1.0,1.25].forEach(r=>{
+    const b = document.createElement("button");
+    b.className = "tab-btn"+(state.playRate===r?" active-amber":"");
+    b.textContent = r+"×";
+    b.onclick = ()=>{
+      state.playRate=r;
+      if (state.videoId) setYtRate(r);
+      const audios = document.querySelectorAll("audio");
+      audios.forEach(a=>a.playbackRate=r);
+      render();
+    };
+    rateWrap.appendChild(b);
+  });
+  wrap.appendChild(rateWrap);
+  return wrap;
+}
+
+// ── Views ─────────────────────────────────────────────────────
+function renderHome() {
+  const sessions = getSessions();
+  const ok = sessions.reduce((a,s)=>a+(s.okCount||0),0);
+  const total = sessions.reduce((a,s)=>a+(s.total||0),0);
+  const avg = total ? Math.round((ok/total)*100) : 0;
+
+  const frag = document.createDocumentFragment();
+
+  // Header
+  const hdr = div("header");
+  const title = span("f17 fw600 text-accentLight","精聴トレーナー");
+  const spacer = div("flex-1");
+  const settingsBtn = document.createElement("button");
+  settingsBtn.className="btn btn-ghost";
+  settingsBtn.style.cssText="padding:6px 14px;font-size:13px;border-radius:8px";
+  settingsBtn.textContent="⚙ 設定";
+  settingsBtn.onclick=()=>setState({view:"settings"});
+  hdr.appendChild(title); hdr.appendChild(spacer); hdr.appendChild(settingsBtn);
+  frag.appendChild(hdr);
+
+  const main = div("main flex-col");
+  main.style.display="flex"; main.style.flexDirection="column";
+
+  // Stats
+  if (sessions.length>0) {
+    const statsRow = div("flex gap-10 mb-24");
+    statsRow.style.display="flex"; statsRow.style.gap="10px"; statsRow.style.marginBottom="24px";
+    [["総セッション",sessions.length,"#6C63FF"],["総文数",total,"#1DB58A"],["平均正答率",avg+"%","#F0A500"]].forEach(([label,val,color])=>{
+      const c = div("stat-card");
+      c.appendChild(p("stat-label",label));
+      const v = p("stat-value",String(val));
+      v.style.color=color; c.appendChild(v);
+      statsRow.appendChild(c);
+    });
+    main.appendChild(statsRow);
+  }
+
+  // New session btn
+  const newBtn = btn("btn-accent btn-block mb-28","＋ 新しいセッションを始める",startNew);
+  newBtn.style.marginBottom="28px";
+  main.appendChild(newBtn);
+
+  // History
+  if (sessions.length>0) {
+    const lbl = p("section-label","学習履歴");
+    main.appendChild(lbl);
+    sessions.forEach(s=>{
+      const item = div("history-item");
+      item.onclick=()=>resumeSession(s);
+      const info = div("flex-1 flex-col");
+      info.style.display="flex"; info.style.flexDirection="column"; info.style.gap="4px";
+      const titleEl = p("f15 fw500 text-primary",s.title||"無題");
+      const meta = div("flex items-center gap-10");
+      meta.style.display="flex"; meta.style.alignItems="center"; meta.style.gap="10px"; meta.style.flexWrap="wrap";
+      const dateEl = span("f12 text-muted", new Date(s.updatedAt).toLocaleDateString("ja-JP"));
+      meta.appendChild(dateEl);
+      if (s.total>0) {
+        const okEl = span("f12 text-teal","✓ "+s.okCount+"/"+s.total+"文");
+        const accEl = span("f12", s.accuracy+"%");
+        accEl.style.color = s.accuracy>=80?"#1DB58A":s.accuracy>=60?"#F0A500":"#E8533A";
+        const stepEl = span("status-badge", s.step>=4?"完了":s.step>=3?"分析中":s.step>=2?"精聴中":"入力中");
+        stepEl.style.background = s.step>=4?"#1DB58A22":"#6C63FF22";
+        stepEl.style.color = s.step>=4?"#1DB58A":"#8B85FF";
+        meta.appendChild(okEl); meta.appendChild(accEl); meta.appendChild(stepEl);
+      }
+      info.appendChild(titleEl); info.appendChild(meta);
+      item.appendChild(info);
+      const delBtn = document.createElement("button");
+      delBtn.style.cssText="background:transparent;border:none;color:#555A72;font-size:18px;padding:4px 8px;line-height:1";
+      delBtn.textContent="×";
+      delBtn.onclick=(e)=>{e.stopPropagation();deleteSession(s.id);render();};
+      item.appendChild(delBtn);
+      main.appendChild(item);
+    });
+  } else {
+    const empty = div("center");
+    empty.style.cssText="text-align:center;padding:60px 0;color:#555A72";
+    empty.innerHTML="<p style='font-size:40px;margin-bottom:12px'>🎧</p><p style='font-size:15px'>まだ学習履歴がありません</p><p style='font-size:13px;margin-top:6px'>新しいセッションを始めましょう</p>";
+    main.appendChild(empty);
+  }
+
+  frag.appendChild(main);
+  return frag;
+}
+
+function renderSettings() {
+  const frag = document.createDocumentFragment();
+  const hdr = div("header");
+  const backBtn = document.createElement("button");
+  backBtn.style.cssText="background:transparent;border:none;color:#8A8FA8;font-size:20px;padding:0;line-height:1;cursor:pointer";
+  backBtn.textContent="←"; backBtn.onclick=()=>setState({view:"home"});
+  hdr.appendChild(backBtn);
+  hdr.appendChild(span("f17 fw600 text-primary","APIキー設定"));
+  frag.appendChild(hdr);
+
+  const main = div("main flex-col");
+  main.style.display="flex"; main.style.flexDirection="column"; main.style.gap="24px";
+
+  const info = div("info-box");
+  info.textContent="⚠ キーはこのブラウザにのみ保存されます。外部には送信されません。";
+  main.appendChild(info);
+
+  const gcpWrap = div("flex-col");
+  gcpWrap.style.display="flex"; gcpWrap.style.flexDirection="column"; gcpWrap.style.gap="10px";
+  gcpWrap.appendChild(p("section-label","Google Cloud TTS（音声生成）"));
+  const gcpInput = input("input","AIzaSy...",state.gcpKey,e=>state.gcpKey=e.target.value,"password");
+  gcpWrap.appendChild(gcpInput);
+  gcpWrap.appendChild(p("f12 text-muted","Google Cloud Console → APIとサービス → 認証情報 → APIキー"));
+  main.appendChild(gcpWrap);
+
+  const oaiWrap = div("flex-col");
+  oaiWrap.style.display="flex"; oaiWrap.style.flexDirection="column"; oaiWrap.style.gap="10px";
+  oaiWrap.appendChild(p("section-label","OpenAI Whisper（音声ファイルの文字起こし）"));
+  const oaiInput = input("input","sk-proj-...",state.oaiKey,e=>state.oaiKey=e.target.value,"password");
+  oaiWrap.appendChild(oaiInput);
+  oaiWrap.appendChild(p("f12 text-muted","platform.openai.com → API keys → Create new secret key"));
+  main.appendChild(oaiWrap);
+
+  const saveBtn = btn("btn-teal btn-block","保存する",()=>{
+    LS.set("gcp_key", state.gcpKey);
+    LS.set("oai_key", state.oaiKey);
+    saveBtn.textContent="✓ 保存しました";
+    setTimeout(()=>saveBtn.textContent="保存する",2000);
+  });
+  main.appendChild(saveBtn);
+  frag.appendChild(main);
+  return frag;
+}
+
+function renderSession() {
+  const frag = document.createDocumentFragment();
+
+  // Header
+  const hdr = div("header");
+  const backBtn = document.createElement("button");
+  backBtn.style.cssText="background:transparent;border:none;color:#8A8FA8;font-size:20px;padding:0;line-height:1;cursor:pointer";
+  backBtn.textContent="←";
+  backBtn.onclick=()=>{autoSave();setState({view:"home"});};
+  const titleEl = span("f15 fw600 text-primary",state.sessionTitle||"新しいセッション");
+  titleEl.style.cssText="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 10px";
+  hdr.appendChild(backBtn); hdr.appendChild(titleEl); hdr.appendChild(stepIndicator());
+  frag.appendChild(hdr);
+
+  const main = div("main flex-col");
+  main.style.display="flex"; main.style.flexDirection="column"; main.style.gap="20px";
+
+  // ── STEP 1: 入力 ──
+  if (state.step===1) {
+    main.appendChild(p("f20 fw600","音源を選ぶ"));
+
+    // Source tabs
+    const tabs = div("flex gap-8");
+    tabs.style.display="flex"; tabs.style.gap="8px";
+    [["generate","✦ AI生成"],["youtube","YouTube"],["file","ファイル"]].forEach(([m,label])=>{
+      const b = document.createElement("button");
+      b.className="tab-btn"+(state.sourceMode===m?" active-accent":"");
+      b.style.flex="1"; b.style.padding="10px 0";
+      b.textContent=label;
+      b.onclick=()=>setState({sourceMode:m, error:""});
+      tabs.appendChild(b);
+    });
+    main.appendChild(tabs);
+
+    // ── AI生成 ──
+    if (state.sourceMode==="generate") {
+      main.appendChild(p("section-label","トピック"));
+      const topicWrap = div("flex wrap gap-8");
+      topicWrap.style.display="flex"; topicWrap.style.flexWrap="wrap"; topicWrap.style.gap="8px";
+      ["生物学","哲学（プラトン）","環境・気候","経済学","歴史","テクノロジー","心理学","自由入力"].forEach(t=>{
+        const b = document.createElement("button");
+        b.className="tab-btn"+(state.topic===t?" active-accent":"");
+        b.textContent=t;
+        b.onclick=()=>setState({topic:t});
+        topicWrap.appendChild(b);
+      });
+      main.appendChild(topicWrap);
+      if (state.topic==="自由入力") {
+        main.appendChild(input("input mt-10","例：The history of jazz music",state.customTopic,e=>state.customTopic=e.target.value));
+      }
+
+      const llRow = div("flex gap-16");
+      llRow.style.display="flex"; llRow.style.gap="16px";
+      // Level
+      const lvlWrap = div("flex-col flex-1");
+      lvlWrap.style.display="flex"; lvlWrap.style.flexDirection="column"; lvlWrap.style.flex="1";
+      lvlWrap.appendChild(p("section-label","レベル"));
+      ["TOEFL 60-70","TOEFL 80-90","TOEFL 100+","ネイティブ"].forEach(l=>{
+        const b = document.createElement("button");
+        b.className="tab-btn"+(state.level===l?" active-accent":"");
+        b.style.cssText="display:block;width:100%;text-align:left;border-radius:8px;margin-bottom:6px";
+        b.textContent=l; b.onclick=()=>setState({level:l});
+        lvlWrap.appendChild(b);
+      });
+      llRow.appendChild(lvlWrap);
+      // Duration
+      const durWrap = div("flex-col flex-1");
+      durWrap.style.display="flex"; durWrap.style.flexDirection="column"; durWrap.style.flex="1";
+      durWrap.appendChild(p("section-label","長さ"));
+      ["30秒","1分","2分","3分"].forEach(d=>{
+        const b = document.createElement("button");
+        b.className="tab-btn"+(state.duration===d?" active-teal":"");
+        b.style.cssText="display:block;width:100%;text-align:left;border-radius:8px;margin-bottom:6px";
+        b.textContent=d; b.onclick=()=>setState({duration:d});
+        durWrap.appendChild(b);
+      });
+      llRow.appendChild(durWrap);
+      main.appendChild(llRow);
+
+      if (state.gcpKey) {
+        main.appendChild(p("section-label","音声（Google TTS）"));
+        [["en-US-Neural2-D","男性・落ち着き（ニュース風）"],["en-US-Neural2-F","女性・明瞭（講義風）"],["en-US-Neural2-J","男性・自然（会話風）"],["en-US-Neural2-H","女性・温かみ（ナレーション）"]].forEach(([name,label])=>{
+          const b = document.createElement("button");
+          b.className="tab-btn"+(state.voice===name?" active-accent":"");
+          b.style.cssText="display:block;width:100%;text-align:left;border-radius:8px;margin-bottom:6px";
+          b.textContent=label; b.onclick=()=>setState({voice:name});
+          main.appendChild(b);
+        });
+        const speedRow = div("flex items-center gap-8");
+        speedRow.style.display="flex"; speedRow.style.alignItems="center"; speedRow.style.gap="8px"; speedRow.style.marginTop="8px";
+        speedRow.appendChild(span("f12 text-muted","速度："));
+        [0.8,0.9,1.0].forEach(r=>{
+          const b = document.createElement("button");
+          b.className="tab-btn"+(state.speed===r?" active-amber":"");
+          b.style.padding="4px 12px"; b.textContent=r+"×";
+          b.onclick=()=>setState({speed:r});
+          speedRow.appendChild(b);
+        });
+        main.appendChild(speedRow);
+      }
+
+      if (state.error) main.appendChild(p("error",state.error));
+      const genBtn = btn("btn-accent btn-block",
+        state.generating?"スクリプト生成中...":state.ttsLoading?"音声生成中...":"✦ 音源を生成する",
+        generateAudio, state.generating||state.ttsLoading);
+      main.appendChild(genBtn);
+
+      if (state.script) {
+        const scriptCard = div("card flex-col");
+        scriptCard.style.display="flex"; scriptCard.style.flexDirection="column"; scriptCard.style.gap="10px";
+        scriptCard.appendChild(p("f12 text-muted","生成されたスクリプト"));
+        const scriptText = document.createElement("p");
+        scriptText.style.cssText="font-size:14px;line-height:1.8;color:#F0F0F8"; scriptText.textContent=state.script;
+        scriptCard.appendChild(scriptText);
+        if (state.audioUrl) {
+          const a = document.createElement("audio");
+          a.src=state.audioUrl; a.controls=true; scriptCard.appendChild(a);
+        }
+        main.appendChild(scriptCard);
+      }
+    }
+
+    // ── YouTube ──
+    if (state.sourceMode==="youtube") {
+      const row = div("flex gap-8");
+      row.style.display="flex"; row.style.gap="8px";
+      const urlInput = input("input flex-1","https://www.youtube.com/watch?v=...",state.youtubeUrl,e=>state.youtubeUrl=e.target.value);
+      urlInput.style.flex="1";
+      const loadBtn = btn("btn-accent","読み込む",loadYoutube);
+      row.appendChild(urlInput); row.appendChild(loadBtn);
+      main.appendChild(row);
+      if (state.captionLoading) main.appendChild(p("f13 text-muted","字幕を取得中..."));
+      if (state.error) main.appendChild(p("error",state.error));
+      if (state.videoId) {
+        const ytWrap = div("yt-wrap");
+        ytWrap.appendChild(h("div",{className:"yt-inner",id:"yt-container"}));
+        main.appendChild(ytWrap);
+        setTimeout(()=>initYT(state.videoId,"yt-container"),200);
+      }
+      main.appendChild(p("section-label","スクリプト"));
+      const ta = textarea("input","字幕が取得できなかった場合はここに貼り付けてください",state.script,e=>state.script=e.target.value);
+      ta.rows=5; main.appendChild(ta);
+    }
+
+    // ── File ──
+    if (state.sourceMode==="file") {
+      const fileLabel = document.createElement("label");
+      fileLabel.className="btn btn-ghost"; fileLabel.style.cssText="display:inline-block;cursor:pointer;padding:10px 20px";
+      fileLabel.textContent="音声・動画ファイルを選択（mp3, mp4, wav...）";
+      const fileInput = document.createElement("input");
+      fileInput.type="file"; fileInput.accept="audio/*,video/*"; fileInput.style.display="none";
+      fileInput.onchange=e=>{ if(e.target.files[0]) handleFile(e.target.files[0]); };
+      fileLabel.appendChild(fileInput);
+      main.appendChild(fileLabel);
+      if (state.whisperLoading) main.appendChild(p("f13 text-teal","Whisperで文字起こし中..."));
+      if (state.error) main.appendChild(p("error",state.error));
+      if (state.audioUrl) {
+        const a = document.createElement("audio");
+        a.src=state.audioUrl; a.controls=true; main.appendChild(a);
+      }
+      main.appendChild(p("section-label","スクリプト"));
+      const ta = textarea("input",state.oaiKey?"Whisperで自動入力されます...":"スクリプトを手動で入力してください",state.script,e=>state.script=e.target.value);
+      ta.rows=5; main.appendChild(ta);
+    }
+
+    const startBtn = btn("btn-accent btn-block","精聴スタート →",goListen,!state.script.trim());
+    startBtn.style.marginTop="8px";
+    main.appendChild(startBtn);
+  }
+
+  // ── STEP 2: 精聴 ──
+  if (state.step===2) {
+    const okCount = Object.values(state.results).filter(v=>v==="ok").length;
+    const prog = state.sentences.length ? Math.round(((state.currentIdx+1)/state.sentences.length)*100) : 0;
+
+    const topRow = div("flex items-center gap-12");
+    topRow.style.display="flex"; topRow.style.alignItems="center"; topRow.style.gap="12px";
+    topRow.appendChild(p("f20 fw600","精聴"));
+    topRow.appendChild(span("f13 text-muted",(state.currentIdx+1)+" / "+state.sentences.length));
+    main.appendChild(topRow);
+
+    const pb = div("progress-bar");
+    const pf = div("progress-fill"); pf.style.width=prog+"%"; pb.appendChild(pf);
+    main.appendChild(pb);
+
+    if (state.audioUrl||state.videoId) main.appendChild(playerBlock());
+
+    const sentCard = div("card");
+    sentCard.style.cssText="text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:16px;padding:24px";
+    sentCard.appendChild(p("f11 text-muted","聞き取れましたか？"));
+    const sentText = document.createElement("p");
+    sentText.style.cssText="font-size:17px;line-height:1.8;color:#F0F0F8;font-weight:500";
+    sentText.textContent=state.sentences[state.currentIdx]||"";
+    sentCard.appendChild(sentText);
+    if (state.gcpKey) {
+      const replayBtn = document.createElement("button");
+      replayBtn.style.cssText="background:transparent;border:1px solid #2E3248;border-radius:20px;color:#555A72;font-size:12px;padding:4px 12px;cursor:pointer";
+      replayBtn.textContent="▶ もう一度聴く";
+      replayBtn.onclick=()=>speakSentence(state.sentences[state.currentIdx]);
+      sentCard.appendChild(replayBtn);
+    }
+    main.appendChild(sentCard);
+
+    const btnRow = div("flex gap-12");
+    btnRow.style.display="flex"; btnRow.style.gap="12px";
+    const okBtn = document.createElement("button");
+    okBtn.style.cssText=`flex:1;padding:15px 0;border-radius:12px;border:1.5px solid #1DB58A;background:${state.results[state.currentIdx]==="ok"?"#1DB58A":"transparent"};color:${state.results[state.currentIdx]==="ok"?"#fff":"#1DB58A"};font-size:16px;font-weight:600;cursor:pointer`;
+    okBtn.textContent="✓ わかった"; okBtn.onclick=()=>mark("ok");
+    const ngBtn = document.createElement("button");
+    ngBtn.style.cssText=`flex:1;padding:15px 0;border-radius:12px;border:1.5px solid #E8533A;background:${state.results[state.currentIdx]==="ng"?"#E8533A":"transparent"};color:${state.results[state.currentIdx]==="ng"?"#fff":"#E8533A"};font-size:16px;font-weight:600;cursor:pointer`;
+    ngBtn.textContent="✗ わからない"; ngBtn.onclick=()=>mark("ng");
+    btnRow.appendChild(okBtn); btnRow.appendChild(ngBtn);
+    main.appendChild(btnRow);
+
+    const listWrap = div("flex-col");
+    listWrap.style.display="flex"; listWrap.style.flexDirection="column"; listWrap.style.gap="4px";
+    state.sentences.forEach((s,i)=>{
+      const row = div("sentence-row"+(i===state.currentIdx?" active":""));
+      row.onclick=()=>setState({currentIdx:i});
+      const dot = div("dot"+(state.results[i]==="ok"?" ok":state.results[i]==="ng"?" ng":""));
+      const txt = document.createElement("span");
+      txt.style.cssText="font-size:13px;color:"+(i===state.currentIdx?"#F0F0F8":"#8A8FA8")+";flex:1";
+      txt.textContent=s;
+      row.appendChild(dot); row.appendChild(txt);
+      if (state.results[i]==="ng") row.appendChild(span("f11 text-coral","要練習"));
+      listWrap.appendChild(row);
+    });
+    main.appendChild(listWrap);
+
+    const allMarked = state.sentences.length>0 && state.sentences.every((_,i)=>state.results[i]!==undefined);
+    const ngCount2 = Object.values(state.results).filter(v=>v==="ng").length;
+    if (allMarked) {
+      const nextBtn = btn("btn-accent btn-block","分析へ → ("+ngCount2+" 文を要分析)",goAnalysis);
+      main.appendChild(nextBtn);
+    }
+  }
+
+  // ── STEP 3: 分析 ──
+  if (state.step===3) {
+    const okC = Object.values(state.results).filter(v=>v==="ok").length;
+    const ngC = Object.values(state.results).filter(v=>v==="ng").length;
+    const tot = state.sentences.length;
+
+    const topRow = div("flex items-center gap-12");
+    topRow.style.display="flex"; topRow.style.alignItems="center"; topRow.style.gap="12px";
+    topRow.appendChild(p("f20 fw600","分析"));
+    const badge = span("badge",""+state.ngList.length+" 文");
+    badge.style.background="#E8533A"; badge.style.color="#fff";
+    topRow.appendChild(badge);
+    main.appendChild(topRow);
+
+    const statsRow = div("flex gap-10");
+    statsRow.style.display="flex"; statsRow.style.gap="10px";
+    [["聞き取れた",okC,"#1DB58A"],["要練習",ngC,"#E8533A"],["正答率",Math.round((okC/tot)*100)+"%","#6C63FF"]].forEach(([label,val,color])=>{
+      const c = div("stat-card");
+      c.appendChild(p("stat-label",label));
+      const v = p("stat-value",String(val)); v.style.color=color;
+      c.appendChild(v); statsRow.appendChild(c);
+    });
+    main.appendChild(statsRow);
+
+    if (state.ngList.length===0) {
+      const empty = document.createElement("div");
+      empty.style.cssText="text-align:center;padding:48px 0";
+      empty.innerHTML="<p style='font-size:40px'>🎉</p><p style='font-size:15px;color:#555A72;margin-top:10px'>全文聞き取れました！</p>";
+      main.appendChild(empty);
+    } else {
+      state.ngList.forEach((sent,i)=>{
+        const card = div("card flex-col");
+        card.style.display="flex"; card.style.flexDirection="column"; card.style.gap="8px";
+        const top = div("flex gap-8");
+        top.style.display="flex"; top.style.gap="8px"; top.style.alignItems="flex-start";
+        top.appendChild(span("ng-label","NG"));
+        const txt = document.createElement("p");
+        txt.style.cssText="font-size:14px;line-height:1.7;color:#F0F0F8;flex:1"; txt.textContent=sent;
+        top.appendChild(txt);
+        if (state.gcpKey) {
+          const pb2 = document.createElement("button");
+          pb2.style.cssText="background:transparent;border:1px solid #2E3248;border-radius:20px;color:#555A72;font-size:11px;padding:3px 10px;cursor:pointer;flex-shrink:0";
+          pb2.textContent="▶"; pb2.onclick=()=>speakSentence(sent);
+          top.appendChild(pb2);
+        }
+        card.appendChild(top);
+        if (state.analysisMap[i]==="loading") {
+          card.appendChild(p("f13 text-muted","解析中..."));
+        } else if (state.analysisMap[i]) {
+          const abox = div("analysis-box");
+          abox.appendChild(p("f12 text-amber fw500 mb-4","AI 解説"));
+          const atxt = document.createElement("p");
+          atxt.style.cssText="font-size:13px;line-height:1.7;color:#8A8FA8"; atxt.textContent=state.analysisMap[i];
+          abox.appendChild(atxt);
+          card.appendChild(abox);
+        } else {
+          const ab = btn("btn-amber","✦ AIに解説してもらう",()=>analyze(sent,i));
+          ab.style.cssText="margin-top:8px;padding:7px 14px;font-size:13px;border-radius:8px;border:none;background:#F0A500;color:#000;cursor:pointer;font-weight:600";
+          card.appendChild(ab);
+        }
+        main.appendChild(card);
+      });
+    }
+    main.appendChild(btn("btn-accent btn-block","シャドーイングへ →",()=>setState({step:4})));
+  }
+
+  // ── STEP 4: シャドーイング ──
+  if (state.step===4) {
+    main.appendChild(p("f20 fw600","シャドーイング"));
+    main.appendChild(p("f13 text-secondary lh17","音声の0.5秒後を追いかけるように声に出して発音しましょう。"));
+
+    // Mode toggle
+    const modeRow = div("flex gap-8");
+    modeRow.style.display="flex"; modeRow.style.gap="8px";
+    const ngBtn2 = document.createElement("button");
+    ngBtn2.className="tab-btn"+(state.shadowMode==="ng"?" active-coral":"");
+    ngBtn2.style.cssText="flex:1;padding:10px 0"; ngBtn2.textContent="わからなかった文のみ（"+state.ngList.length+"文）";
+    ngBtn2.onclick=()=>setState({shadowMode:"ng",shadowIdx:0});
+    const allBtn2 = document.createElement("button");
+    allBtn2.className="tab-btn"+(state.shadowMode==="all"?" active-accent":"");
+    allBtn2.style.cssText="flex:1;padding:10px 0"; allBtn2.textContent="全文（"+state.sentences.length+"文）";
+    allBtn2.onclick=()=>setState({shadowMode:"all",shadowIdx:0});
+    modeRow.appendChild(ngBtn2); modeRow.appendChild(allBtn2);
+    main.appendChild(modeRow);
+
+    if (state.audioUrl||state.videoId) main.appendChild(playerBlock());
+
+    const shadowList = state.shadowMode==="ng"&&state.ngList.length>0 ? state.ngList : state.sentences;
+    const listWrap = div("flex-col");
+    listWrap.style.display="flex"; listWrap.style.flexDirection="column";
+    shadowList.forEach((sent,i)=>{
+      const row = div("shadow-row"+(i===state.shadowIdx?" active":""));
+      row.onclick=()=>setState({shadowIdx:i});
+      const inner = div("flex items-center gap-10");
+      inner.style.display="flex"; inner.style.alignItems="center"; inner.style.gap="10px";
+      const num = div("shadow-num"+(i===state.shadowIdx?" active":""));
+      num.textContent=String(i+1);
+      const txt = document.createElement("p");
+      txt.style.cssText="font-size:14px;line-height:1.7;color:"+(i===state.shadowIdx?"#F0F0F8":"#8A8FA8")+";flex:1";
+      txt.textContent=sent;
+      inner.appendChild(num); inner.appendChild(txt);
+      if (state.gcpKey&&i===state.shadowIdx) {
+        const pb3 = document.createElement("button");
+        pb3.style.cssText="background:#6C63FF;border:none;border-radius:20px;color:#fff;font-size:12px;padding:5px 12px;flex-shrink:0;cursor:pointer";
+        pb3.textContent="▶ 再生";
+        pb3.onclick=(e)=>{e.stopPropagation();speakSentence(sent);};
+        inner.appendChild(pb3);
+      }
+      row.appendChild(inner);
+      const ngIdx = state.ngList.indexOf(sent);
+      if (i===state.shadowIdx&&ngIdx>=0&&state.analysisMap[ngIdx]&&state.analysisMap[ngIdx]!=="loading") {
+        const abox = div("analysis-box"); abox.style.marginTop="10px";
+        const atxt = document.createElement("p");
+        atxt.style.cssText="font-size:12px;color:#8A8FA8"; atxt.textContent=state.analysisMap[ngIdx];
+        abox.appendChild(atxt); row.appendChild(abox);
+      }
+      listWrap.appendChild(row);
+    });
+    main.appendChild(listWrap);
+
+    const doneBtn = btn("btn-teal btn-block","✓ セッションを完了してホームへ",()=>{
+      autoSave(); setState({view:"home"});
+    });
+    main.appendChild(doneBtn);
+  }
+
+  frag.appendChild(main);
+  return frag;
+}
+
+// ── Render ────────────────────────────────────────────────────
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  if (state.view==="home") app.appendChild(renderHome());
+  else if (state.view==="settings") app.appendChild(renderSettings());
+  else app.appendChild(renderSession());
+}
+
+// ── PWA ───────────────────────────────────────────────────────
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+
+render();
+</script>
+</body>
+</html>
