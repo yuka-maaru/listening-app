@@ -12,56 +12,52 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0F1117;color:#F0F0F8;font-family:'Inter',sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#2E3248;border-radius:2px}
-button,input,textarea,label,select{font-family:'Inter',sans-serif}
+button,input,textarea,label{font-family:'Inter',sans-serif}
 input,textarea{color:#F0F0F8;background:#1E2235;border:1px solid #2E3248;border-radius:8px;padding:10px 14px;font-size:14px;outline:none;width:100%;transition:border .15s}
 input:focus,textarea:focus{border-color:#6C63FF}
 textarea{resize:vertical;line-height:1.7}
-
 .header{padding:13px 18px;border-bottom:1px solid #2E3248;background:#13151F;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100}
 .main{padding:20px 18px;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .flex1{flex:1}.row{display:flex;align-items:center}.col{display:flex;flex-direction:column}
 .wrap{flex-wrap:wrap}
-.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}.gap20{gap:20px}
-.mt6{margin-top:6px}.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt16{margin-top:16px}
-.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}
+.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}
+.mt6{margin-top:6px}.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}
+.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}
 
 .btn{border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn:active{transform:scale(.97)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .ba{background:#6C63FF;color:#fff}.bt{background:#1DB58A;color:#fff}
 .bc{background:#E8533A;color:#fff}.bam{background:#F0A500;color:#000}
 .bg{background:transparent;border:1px solid #2E3248;color:#8A8FA8}
-.bpur{background:#9B59B6;color:#fff}
 .bfull{width:100%;padding:14px;border-radius:12px;font-size:15px}
 .bsm{padding:6px 12px;font-size:12px;border-radius:6px}
 
 .tab{padding:8px 14px;border-radius:20px;border:1px solid #2E3248;font-size:13px;font-weight:500;background:#1E2235;color:#8A8FA8;cursor:pointer;transition:all .15s}
-.tab:active{transform:scale(.97)}
 .tab.on{background:#6C63FF;color:#fff;border-color:#6C63FF}
 .tab.on-t{background:#1DB58A;color:#fff;border-color:#1DB58A}
-.tab.on-c{background:#E8533A;color:#fff;border-color:#E8533A}
 .tab.on-am{background:#F0A500;color:#000;border-color:#F0A500}
 
 .card{background:#1E2235;border-radius:12px;padding:16px 18px;border:1px solid #2E3248}
 .lbl{font-size:11px;color:#555A72;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
 .info{background:#1E2235;border-radius:10px;padding:12px 16px;border:1px solid #2E3248;font-size:13px;color:#8A8FA8;line-height:1.7}
+.warn{background:#F0A50015;border:1px solid #F0A50044;border-radius:10px;padding:12px 16px;font-size:13px;color:#F0A500;line-height:1.7}
 .err{font-size:13px;color:#E8533A;padding:8px 12px;background:#E8533A15;border-radius:6px}
 
 .tp{color:#F0F0F8}.ts{color:#8A8FA8}.tm{color:#555A72}
 .tt{color:#1DB58A}.tc{color:#E8533A}.ta{color:#F0A500}.tac{color:#8B85FF}
 .f11{font-size:11px}.f12{font-size:12px}.f13{font-size:13px}.f14{font-size:14px}
 .f15{font-size:15px}.f16{font-size:16px}.f18{font-size:18px}.f20{font-size:20px}
-.fw5{font-weight:500}.fw6{font-weight:600}.fw7{font-weight:700}
-.lh17{line-height:1.7}.lh18{line-height:1.8}.lh2{line-height:2}
+.fw6{font-weight:600}.fw7{font-weight:700}
+.lh17{line-height:1.7}.lh2{line-height:2}
 .center{text-align:center}
 
 .step-nav{display:flex;border-bottom:1px solid #2E3248;margin-bottom:20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.snav{flex:1;min-width:56px;padding:10px 4px;background:transparent;border:none;border-bottom:2px solid transparent;color:#555A72;font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;text-align:center;white-space:nowrap}
+.snav{flex:1;min-width:54px;padding:10px 4px;background:transparent;border:none;border-bottom:2px solid transparent;color:#555A72;font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;text-align:center;white-space:nowrap}
 .snav.active{color:#6C63FF;border-bottom-color:#6C63FF}
 .snav.done{color:#1DB58A;border-bottom-color:#1DB58A}
 .snav:disabled{opacity:.3;cursor:not-allowed}
 
-.sent{padding:12px 14px;border-radius:10px;border:1px solid #2E3248;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:all .15s;background:#1E2235}
-.sent:active{transform:scale(.98)}
+.sent{padding:12px 14px;border-radius:10px;border:1px solid #2E3248;display:flex;align-items:flex-start;gap:10px;transition:all .15s;background:#1E2235}
 .sent.ok{border-color:#1DB58A;background:#1DB58A0D}
 .sent.ng{border-color:#E8533A;background:#E8533A0D}
 .smark{width:28px;height:28px;border-radius:50%;border:1.5px solid #2E3248;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#555A72;flex-shrink:0;margin-top:2px;transition:all .15s;background:#13151F}
@@ -69,35 +65,40 @@ textarea{resize:vertical;line-height:1.7}
 .smark.ng{background:#E8533A;border-color:#E8533A;color:#fff}
 .stext{font-size:14px;line-height:1.7;flex:1}
 
-/* 原因タグ */
-.reason-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.rtag{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid;transition:all .15s;opacity:.5}
-.rtag:active{transform:scale(.95)}
+.rtag{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid;transition:all .15s;opacity:.45}
 .rtag.on{opacity:1}
-.rtag-vocab{color:#60A5FA;border-color:#60A5FA}
-.rtag-vocab.on{background:#60A5FA22}
-.rtag-phrase{color:#F0A500;border-color:#F0A500}
-.rtag-phrase.on{background:#F0A50022}
-.rtag-sound{color:#1DB58A;border-color:#1DB58A}
-.rtag-sound.on{background:#1DB58A22}
-.rtag-grammar{color:#9B59B6;border-color:#9B59B6}
-.rtag-grammar.on{background:#9B59B622}
-.rtag-other{color:#8A8FA8;border-color:#8A8FA8}
-.rtag-other.on{background:#8A8FA822}
+.rtag-v{color:#60A5FA;border-color:#60A5FA}.rtag-v.on{background:#60A5FA22}
+.rtag-p{color:#F0A500;border-color:#F0A500}.rtag-p.on{background:#F0A50022}
+.rtag-s{color:#1DB58A;border-color:#1DB58A}.rtag-s.on{background:#1DB58A22}
+.rtag-g{color:#9B59B6;border-color:#9B59B6}.rtag-g.on{background:#9B59B622}
+.rtag-o{color:#8A8FA8;border-color:#8A8FA8}.rtag-o.on{background:#8A8FA822}
 
 .abox{margin-top:10px;padding:12px 14px;background:#0F1117;border-radius:8px;border-left:3px solid #F0A500}
-
 .pbar{height:4px;background:#2E3248;border-radius:2px;overflow:hidden}
 .pfill{height:100%;background:#6C63FF;border-radius:2px;transition:width .3s}
 
-.qcard{background:#1E2235;border-radius:12px;padding:18px;border:1px solid #2E3248}
-.qsent{font-size:15px;line-height:2;margin-bottom:14px;color:#F0F0F8}
+/* Test */
+.qcard{background:#1E2235;border-radius:12px;padding:16px 18px;border:1px solid #2E3248}
+.qsent{font-size:15px;line-height:2;margin-bottom:12px;color:#F0F0F8}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .ch{padding:9px 16px;border-radius:8px;border:1px solid #2E3248;background:#13151F;color:#F0F0F8;font-size:14px;cursor:pointer;transition:all .15s}
-.ch:hover{border-color:#6C63FF}.ch.ok{background:#1DB58A22;border-color:#1DB58A;color:#1DB58A}
+.ch:hover{border-color:#6C63FF}
+.ch.ok{background:#1DB58A22;border-color:#1DB58A;color:#1DB58A}
 .ch.ng{background:#E8533A22;border-color:#E8533A;color:#E8533A}
 .fill-i{border:none;border-bottom:2px solid #6C63FF;background:transparent;color:#F0F0F8;font-size:15px;padding:2px 6px;width:140px;outline:none;font-family:'Inter',sans-serif}
-.fill-i.ok{border-color:#1DB58A;color:#1DB58A}.fill-i.ng{border-color:#E8533A;color:#E8533A}
+.fill-i.ok{border-color:#1DB58A;color:#1DB58A}
+.fill-i.ng{border-color:#E8533A;color:#E8533A}
+
+/* Test list view */
+.tlist-item{background:#1E2235;border-radius:10px;padding:14px 16px;border:1px solid #2E3248;display:flex;gap:12px;align-items:flex-start}
+.tlist-num{width:24px;height:24px;border-radius:50%;background:#6C63FF22;border:1px solid #6C63FF44;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#8B85FF;flex-shrink:0;margin-top:2px}
+.tlist-body{flex:1}
+.tlist-q{font-size:14px;line-height:1.7;color:#F0F0F8;margin-bottom:6px}
+.tlist-a{font-size:13px;color:#1DB58A;font-weight:600}
+.tlist-ja{font-size:12px;color:#555A72;margin-top:2px}
+
+/* Manual test input */
+.manual-q{background:#13151F;border-radius:10px;padding:14px 16px;border:1px solid #2E3248;margin-bottom:8px}
 
 .yt-wrap{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
 .yt-inner{position:absolute;top:0;left:0;width:100%;height:100%}
@@ -106,23 +107,16 @@ audio{width:100%;filter:invert(.8) hue-rotate(180deg);margin-top:6px}
 .hist{background:#1E2235;border-radius:12px;padding:14px 16px;border:1px solid #2E3248;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border .15s}
 .hist:hover{border-color:#6C63FF}
 .badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
-.stat{flex:1;background:#1E2235;border-radius:10px;padding:12px 14px;border:1px solid #2E3248}
-
 .shortcut-btn{flex:1;padding:11px 8px;border-radius:10px;border:1px solid #2E3248;background:#1E2235;color:#8A8FA8;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;text-align:center}
 .shortcut-btn:hover{border-color:#6C63FF;color:#F0F0F8}
 .shortcut-btn:active{transform:scale(.97)}
 .done-panel{background:#1DB58A15;border:1px solid #1DB58A44;border-radius:12px;padding:16px 18px}
-
 .back-btn{background:transparent;border:none;color:#8A8FA8;font-size:22px;padding:0;line-height:1;cursor:pointer;width:30px}
 .settings-btn{background:transparent;border:1px solid #2E3248;border-radius:8px;color:#8A8FA8;padding:6px 12px;font-size:13px;cursor:pointer}
-
-/* Test type badge */
-.test-type{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
-.tt-vocab{background:#60A5FA22;color:#60A5FA}
-.tt-phrase{background:#F0A50022;color:#F0A500}
-.tt-sound{background:#1DB58A22;color:#1DB58A}
-.tt-grammar{background:#9B59B622;color:#9B59B6}
-.tt-other{background:#8A8FA822;color:#8A8FA8}
+.ttype{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.tt-v{background:#60A5FA22;color:#60A5FA}.tt-p{background:#F0A50022;color:#F0A500}
+.tt-s{background:#1DB58A22;color:#1DB58A}.tt-g{background:#9B59B622;color:#9B59B6}
+.tt-f{background:#8A8FA822;color:#8A8FA8}
 </style>
 </head>
 <body>
@@ -133,37 +127,36 @@ const LS={
   get:(k,d)=>{try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):d}catch{return d}},
   set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
 };
-const SESS_KEY="sc4_sessions";
-const getSessions=()=>LS.get(SESS_KEY,[]);
+const SKEY="sc5_sessions";
+const getSessions=()=>LS.get(SKEY,[]);
 const upsertSession=s=>{
   const all=getSessions(),i=all.findIndex(x=>x.id===s.id);
   if(i>=0)all[i]=s;else all.unshift(s);
-  LS.set(SESS_KEY,all.slice(0,100));
+  LS.set(SKEY,all.slice(0,100));
 };
-const delSession=id=>LS.set(SESS_KEY,getSessions().filter(s=>s.id!==id));
+const delSession=id=>LS.set(SKEY,getSessions().filter(s=>s.id!==id));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
 // ── API keys ─────────────────────────────────────────────────
-const anthropicKey=()=>LS.get("anthropic_key","");
+const geminiKey=()=>LS.get("gemini_key","");
 const gcpKey=()=>LS.get("gcp_key","");
 const oaiKey=()=>LS.get("oai_key","");
 
-// ── Claude API ────────────────────────────────────────────────
-async function claude(prompt,max=1500){
-  const k=anthropicKey();
-  if(!k)throw new Error("Anthropic APIキーが未設定です（設定画面で入力してください）");
-  const r=await fetch("https://api.anthropic.com/v1/messages",{
-    method:"POST",
-    headers:{"Content-Type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-    body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:max,messages:[{role:"user",content:prompt}]})
+// ── Gemini API (free) ─────────────────────────────────────────
+async function gemini(prompt,max=1500){
+  const k=geminiKey();
+  if(!k)throw new Error("__no_key__");
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${k}`,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:max}})
   });
   const d=await r.json();
   if(d.error)throw new Error(d.error.message);
-  return d.content?.[0]?.text??"";
+  return d.candidates?.[0]?.content?.parts?.[0]?.text??"";
 }
 
 async function tts(text,speed=1.0){
-  const k=gcpKey();if(!k)throw new Error("Google APIキー未設定");
+  const k=gcpKey();if(!k)throw new Error("Google TTSキー未設定");
   const r=await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${k}`,{
     method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({input:{text},voice:{languageCode:"en-US",name:"en-US-Neural2-F"},audioConfig:{audioEncoding:"MP3",speakingRate:speed}})
@@ -175,11 +168,11 @@ async function tts(text,speed=1.0){
 }
 
 async function transcribe(file){
-  const k=oaiKey();if(!k)throw new Error("OpenAI APIキー未設定");
+  const k=oaiKey();if(!k)throw new Error("OpenAI Whisperキー未設定");
   const f=new FormData();f.append("file",file);f.append("model","whisper-1");f.append("language","en");
   const r=await fetch("https://api.openai.com/v1/audio/transcriptions",{method:"POST",headers:{Authorization:`Bearer ${k}`},body:f});
   const d=await r.json();
-  if(!d.text)throw new Error(d.error?.message||"Whisper失敗");
+  if(!d.text)throw new Error(d.error?.message||"失敗");
   return d.text;
 }
 
@@ -205,13 +198,13 @@ function mountYT(videoId,elId){
   }
 }
 
-// ── Reason tags ───────────────────────────────────────────────
+// ── Reasons ───────────────────────────────────────────────────
 const REASONS=[
-  {id:"vocab",  label:"単語の意味",  cls:"rtag-vocab"},
-  {id:"phrase", label:"熟語・表現",  cls:"rtag-phrase"},
-  {id:"sound",  label:"音変化・発音",cls:"rtag-sound"},
-  {id:"grammar",label:"文法・構造",  cls:"rtag-grammar"},
-  {id:"other",  label:"その他",      cls:"rtag-other"},
+  {id:"v",label:"単語の意味",cls:"rtag-v",tcls:"tt-v",full:"vocab"},
+  {id:"p",label:"熟語・表現",cls:"rtag-p",tcls:"tt-p",full:"phrase"},
+  {id:"s",label:"音変化・発音",cls:"rtag-s",tcls:"tt-s",full:"sound"},
+  {id:"g",label:"文法・構造",cls:"rtag-g",tcls:"tt-g",full:"grammar"},
+  {id:"o",label:"その他",cls:"rtag-o",tcls:"tt-f",full:"other"},
 ];
 
 // ── State ─────────────────────────────────────────────────────
@@ -220,28 +213,32 @@ const S={
   id:null,title:"",
   sourceMode:"youtube",ytUrl:"",videoId:"",audioUrl:"",
   script:"",sentences:[],
-  results:{},    // idx -> "ok"|"ng"
-  reasons:{},    // idx -> {vocab,phrase,sound,grammar,other} (boolean map)
-  analyses:{},   // idx -> string
-  testItems:[],  // [{sentence,answer,choices,ja,type}]
-  testAnswers:{},testChecked:{},testMode:"fill",
+  results:{},reasons:{},analyses:{},
+  // manual analyses: {idx: string}
+  manualAnalyses:{},
+  testItems:[],
+  testAnswers:{},testChecked:{},
+  testMode:"quiz",  // quiz | list
+  testInputMode:"auto", // auto | manual
+  // manual test items being built
+  manualItems:[],
   step:1,completed:false,
   loading:"",error:"",
 };
 
 function set(patch){Object.assign(S,patch);render();}
 
-// ── Auto-save (preserves all progress) ───────────────────────
 function autoSave(){
   if(!S.id)return;
   const ngC=Object.values(S.results).filter(v=>v==="ng").length;
   const okC=Object.values(S.results).filter(v=>v==="ok").length;
   upsertSession({
     id:S.id,title:S.title||"無題",
-    videoId:S.videoId,script:S.script,
-    sentences:S.sentences,results:S.results,
-    reasons:S.reasons,analyses:S.analyses,
-    testItems:S.testItems,testAnswers:S.testAnswers,testChecked:S.testChecked,
+    videoId:S.videoId,script:S.script,sentences:S.sentences,
+    results:S.results,reasons:S.reasons,
+    analyses:S.analyses,manualAnalyses:S.manualAnalyses,
+    testItems:S.testItems,manualItems:S.manualItems,
+    testAnswers:S.testAnswers,testChecked:S.testChecked,
     step:S.step,completed:S.completed,
     okCount:okC,ngCount:ngC,total:S.sentences.length,
     accuracy:S.sentences.length?Math.round((okC/S.sentences.length)*100):null,
@@ -253,8 +250,11 @@ function newSession(){
   Object.assign(S,{
     page:"session",id:uid(),title:"",
     sourceMode:"youtube",ytUrl:"",videoId:"",audioUrl:"",
-    script:"",sentences:[],results:{},reasons:{},analyses:{},
-    testItems:[],testAnswers:{},testChecked:{},testMode:"fill",
+    script:"",sentences:[],results:{},reasons:{},
+    analyses:{},manualAnalyses:{},
+    testItems:[],manualItems:[],
+    testAnswers:{},testChecked:{},
+    testMode:"quiz",testInputMode:"auto",
     step:1,completed:false,loading:"",error:"",
   });
   render();
@@ -265,9 +265,12 @@ function openSession(s){
     page:"session",id:s.id,title:s.title||"",
     sourceMode:"youtube",ytUrl:"",videoId:s.videoId||"",audioUrl:"",
     script:s.script||"",sentences:s.sentences||[],
-    results:s.results||{},reasons:s.reasons||{},analyses:s.analyses||{},
-    testItems:s.testItems||[],testAnswers:s.testAnswers||{},testChecked:s.testChecked||{},
-    testMode:"fill",step:s.step||1,completed:s.completed||false,
+    results:s.results||{},reasons:s.reasons||{},
+    analyses:s.analyses||{},manualAnalyses:s.manualAnalyses||{},
+    testItems:s.testItems||[],manualItems:s.manualItems||[],
+    testAnswers:s.testAnswers||{},testChecked:s.testChecked||{},
+    testMode:"quiz",testInputMode:"auto",
+    step:s.step||1,completed:s.completed||false,
     loading:"",error:"",
   });
   render();
@@ -296,107 +299,113 @@ async function handleFile(file){
   set({audioUrl:url,script:"",sentences:[],loading:oaiKey()?"Whisperで文字起こし中...":"",error:""});
   if(oaiKey()){
     try{const t=await transcribe(file);S.script=t;S.sentences=splitSents(t);set({loading:""});}
-    catch(e){set({loading:"",error:"文字起こしエラー: "+e.message});}
-  }else{set({loading:""});}
+    catch(e){set({loading:"",error:e.message});}
+  }else set({loading:""});
 }
 
-async function generateScript(){
-  if(!anthropicKey())return set({error:"設定からAnthropicのAPIキーを入力してください"});
-  set({loading:"スクリプト生成中...",error:""});
-  try{
-    const raw=await claude(`Generate a natural English listening passage for language learners.\nTopic: ${S.title||"general interest"}\nLevel: upper-intermediate (TOEFL 80-90)\nLength: 8-12 sentences. Flowing prose only.\nReturn ONLY the English text.`);
-    S.script=raw.trim();S.sentences=splitSents(S.script);
-    if(gcpKey()){S.loading="音声生成中...";render();try{S.audioUrl=await tts(S.script);}catch(e){S.error="TTS: "+e.message;}}
-    set({loading:""});autoSave();
-  }catch(e){set({loading:"",error:e.message});}
-}
-
-// ── Mark & Reason ─────────────────────────────────────────────
+// ── Mark ──────────────────────────────────────────────────────
 function markSent(idx,v){
-  if(S.results[idx]===v){delete S.results[idx];}else S.results[idx]=v;
+  if(S.results[idx]===v)delete S.results[idx];else S.results[idx]=v;
   render();autoSave();
 }
-
-function toggleReason(idx,reasonId){
+function toggleReason(idx,rid){
   if(!S.reasons[idx])S.reasons[idx]={};
-  S.reasons[idx][reasonId]=!S.reasons[idx][reasonId];
+  S.reasons[idx][rid]=!S.reasons[idx][rid];
   render();autoSave();
 }
 
 // ── Analysis ──────────────────────────────────────────────────
 async function analyzeOne(idx){
   if(S.analyses[idx])return;
-  if(!anthropicKey())return set({error:"設定からAnthropicのAPIキーを入力してください"});
   S.analyses[idx]="__loading__";render();
-  const reasons=S.reasons[idx]||{};
-  const reasonList=REASONS.filter(r=>reasons[r.id]).map(r=>r.label).join("・")||"不明";
+  const r=S.reasons[idx]||{};
+  const rlist=REASONS.filter(x=>r[x.id]).map(x=>x.label).join("・")||"不明";
   try{
-    const r=await claude(`英語リスニング学習者向けに以下の英文を日本語で解説してください。\n学習者が「${reasonList}」が原因でわからなかったと言っています。\nその観点を中心に、音変化・熟語・文構造・語彙それぞれ該当するものを200字以内で具体的に解説してください。\n\n"${S.sentences[idx]}"`);
-    S.analyses[idx]=r;
-  }catch(e){S.analyses[idx]="エラー: "+e.message;}
+    const res=await gemini(`英語リスニング学習者向けに以下の英文を日本語で解説してください。\n学習者が「${rlist}」で詰まっています。その観点を中心に、音変化・熟語・文構造・語彙を200字以内で具体的に解説してください。\n\n"${S.sentences[idx]}"`);
+    S.analyses[idx]=res;
+  }catch(e){
+    if(e.message==="__no_key__")S.analyses[idx]="__no_key__";
+    else S.analyses[idx]="エラー: "+e.message;
+  }
   render();autoSave();
 }
 
 async function analyzeAll(){
+  set({loading:"解析中...",error:""});
   const ngIdxs=S.sentences.map((_,i)=>i).filter(i=>S.results[i]==="ng"&&!S.analyses[i]);
   for(const i of ngIdxs)await analyzeOne(i);
+  set({loading:""});
 }
 
 // ── Test ──────────────────────────────────────────────────────
-// テストは原因タグに応じて問題タイプを変える
-// vocab/phrase → 4択（意味）
-// sound → 音変化の説明を選ぶ
-// grammar → 文構造説明を選ぶ
-// その他 → 穴埋め
-
-async function buildTest(){
+async function buildTestAI(){
   const ngIdxs=S.sentences.map((_,i)=>i).filter(i=>S.results[i]==="ng");
   if(!ngIdxs.length)return set({error:"わからなかった文がありません"});
-  if(!anthropicKey())return set({error:"設定からAnthropicのAPIキーを入力してください"});
   set({loading:"テストを生成中...",error:""});
   try{
     const items=ngIdxs.map(i=>({
       sentence:S.sentences[i],
-      reasons:REASONS.filter(r=>(S.reasons[i]||{})[r.id]).map(r=>r.id),
+      reasons:REASONS.filter(r=>(S.reasons[i]||{})[r.id]).map(r=>r.full),
     }));
-    const raw=await claude(`Create an English listening test in JSON format. For each item, create a test question based on the learner's difficulty reason.
+    const raw=await gemini(`Create an English listening test in JSON format.
+
+For each item, make a question based on the learner's difficulty:
+- "vocab" reason → 4-choice question testing word meaning
+- "phrase" reason → 4-choice testing idiom/expression meaning  
+- "sound" reason → fill-in: write the reduced/contracted spoken form
+- "grammar" reason → 4-choice testing grammar structure
+- no reason → fill-in-the-blank for a key word
 
 Items: ${JSON.stringify(items)}
 
-Rules:
-- If reasons include "vocab": test the most important unknown word (4 choices with Japanese meanings)
-- If reasons include "phrase": test the key idiom/expression (4 choices)
-- If reasons include "sound": test sound change knowledge (fill-in: write the contracted/reduced form)
-- If reasons include "grammar": test grammar structure (4 choices explaining the structure)
-- If no specific reason: fill-in-the-blank for a key word
-
-For each item return:
+Return a JSON array where each object has:
 {
-  "sentence": original sentence,
-  "blank_sentence": sentence with target replaced by "___",
-  "answer": correct answer,
-  "choices": [4 options] (for choice type),
-  "ja": Japanese hint/meaning (under 20 chars),
-  "type": "vocab"|"phrase"|"sound"|"grammar"|"fill",
-  "explanation": brief Japanese explanation of why this is the answer (under 60 chars)
+  "sentence": "original sentence",
+  "blank_sentence": "sentence with target replaced by ___",
+  "answer": "correct answer",
+  "choices": ["option1","option2","option3","option4"],
+  "ja": "日本語のヒント（20字以内）",
+  "type": "vocab|phrase|sound|grammar|fill",
+  "explanation": "なぜこれが答えか日本語で（50字以内）"
 }
 
-Return ONLY a valid JSON array.`,2500);
-    const clean=raw.replace(/```json|```/g,"").trim();
-    const parsed=JSON.parse(clean);
+Return ONLY valid JSON array, no markdown.`,2500);
+    const parsed=JSON.parse(raw.replace(/```json|```/g,"").trim());
     set({testItems:parsed,testAnswers:{},testChecked:{},step:4,loading:""});
     autoSave();
-  }catch(e){set({loading:"",error:"テスト生成エラー: "+e.message});}
+  }catch(e){
+    if(e.message==="__no_key__")set({loading:"",error:"__no_key__"});
+    else set({loading:"",error:"テスト生成エラー: "+e.message});
+  }
+}
+
+function addManualItem(){
+  S.manualItems=[...S.manualItems,{q:"",a:"",hint:""}];
+  render();
+}
+function removeManualItem(idx){
+  S.manualItems=S.manualItems.filter((_,i)=>i!==idx);
+  render();
+}
+function saveManualTest(){
+  const valid=S.manualItems.filter(x=>x.q.trim()&&x.a.trim());
+  if(!valid.length)return set({error:"問題と答えを入力してください"});
+  const items=valid.map(x=>({
+    sentence:x.q,blank_sentence:x.q,answer:x.a,choices:[],ja:x.hint||"",type:"fill",explanation:""
+  }));
+  set({testItems:items,testAnswers:{},testChecked:{},step:4,loading:"",error:""});
+  autoSave();
 }
 
 function checkFill(idx){
   const ans=(S.testAnswers[idx]||"").trim().toLowerCase();
-  const correct=S.testItems[idx].answer.toLowerCase();
-  S.testChecked[idx]=ans===correct?"ok":"ng";render();autoSave();
+  S.testChecked[idx]=ans===S.testItems[idx].answer.toLowerCase()?"ok":"ng";
+  render();autoSave();
 }
 function checkChoice(idx,ch){
   S.testAnswers[idx]=ch;
-  S.testChecked[idx]=ch===S.testItems[idx].answer?"ok":"ng";render();autoSave();
+  S.testChecked[idx]=ch===S.testItems[idx].answer?"ok":"ng";
+  render();autoSave();
 }
 function resetTest(){set({testAnswers:{},testChecked:{}});}
 
@@ -419,7 +428,7 @@ function div(cls,...kids){
 }
 function btn(cls,txt,fn,dis=false){const b=el("button","btn "+cls,txt);b.onclick=fn;b.disabled=dis;return b;}
 function inp(ph,val,fn,type="text"){const e=el("input");e.placeholder=ph;e.value=val||"";e.type=type;e.oninput=fn;return e;}
-function ta(ph,val,fn,rows=5){const e=el("textarea");e.placeholder=ph;e.value=val||"";e.rows=rows;e.oninput=fn;return e;}
+function ta(ph,val,fn,rows=4){const e=el("textarea");e.placeholder=ph;e.value=val||"";e.rows=rows;e.oninput=fn;return e;}
 function p(cls,txt){return el("p",cls,txt);}
 function span(cls,txt){return el("span",cls,txt);}
 function lbl(txt){return p("lbl",txt);}
@@ -435,7 +444,6 @@ function mediaBlock(elId){
   return null;
 }
 
-// ── Step nav ──────────────────────────────────────────────────
 function stepNav(){
   const steps=[[1,"👀 視聴"],[2,"✏️ マーク"],[3,"🔍 解説"],[4,"📝 テスト"],[5,"🗣 シャドー"]];
   const nav=div("step-nav");
@@ -446,7 +454,6 @@ function stepNav(){
     b.onclick=()=>{
       if(!unlocked)return;
       if(n===5){goShadow();return;}
-      if(n===4&&!S.testItems.length){buildTest();return;}
       set({step:n});
       if(S.videoId&&n===1)setTimeout(()=>mountYT(S.videoId,"ytpl"),200);
     };
@@ -455,9 +462,8 @@ function stepNav(){
   return nav;
 }
 
-// ── Reason tag UI ─────────────────────────────────────────────
 function reasonTags(idx){
-  const wrap=div("reason-tags");
+  const wrap=div("row gap6 wrap");
   REASONS.forEach(r=>{
     const on=(S.reasons[idx]||{})[r.id];
     const b=el("button","rtag "+r.cls+(on?" on":""),r.label);
@@ -467,11 +473,10 @@ function reasonTags(idx){
   return wrap;
 }
 
-// ── Test type label ───────────────────────────────────────────
-function testTypeBadge(type){
-  const map={vocab:["単語",  "tt-vocab"],phrase:["熟語",  "tt-phrase"],sound:["音変化","tt-sound"],grammar:["文法","tt-grammar"],fill:["穴埋め","tt-other"]};
-  const [label,cls]=map[type]||["テスト","tt-other"];
-  return span("test-type "+cls,label);
+function noKeyBox(){
+  const box=div("warn");
+  box.innerHTML="⚠ <b>Gemini APIキー未設定</b> — 設定から無料のGemini APIキーを入力するとAI解説が使えます。<br>キーなしの場合は下の「手動で書く」から自分でメモできます。";
+  return box;
 }
 
 // ── Pages ─────────────────────────────────────────────────────
@@ -483,19 +488,13 @@ function renderHome(){
   hdr.appendChild(div("flex1"));
   const sb=el("button","settings-btn","⚙ 設定");sb.onclick=()=>set({page:"settings"});
   hdr.appendChild(sb);f.appendChild(hdr);
-
   const main=div("main");
-
-  // API key warning
-  if(!anthropicKey()){
-    const w=div("info");
-    w.style.borderColor="#F0A500";w.style.color="#F0A500";
-    w.textContent="⚠ 設定からAnthropicのAPIキーを入力するとAI解説・テスト機能が使えます";
+  if(!geminiKey()){
+    const w=div("warn");
+    w.textContent="⚠ 設定からGemini APIキー（無料）を入力するとAI解説・テスト生成が使えます";
     main.appendChild(w);
   }
-
   main.appendChild(btn("ba bfull","＋ 新しいセッションを始める",newSession));
-
   if(sessions.length){
     main.appendChild(lbl("学習履歴"));
     sessions.forEach(s=>{
@@ -507,7 +506,8 @@ function renderHome(){
       if(s.total>0){
         const acc=span("f12",""+s.accuracy+"%");
         acc.style.color=s.accuracy>=80?"#1DB58A":s.accuracy>=60?"#F0A500":"#E8533A";
-        meta.appendChild(span("f12 tt","✓"+s.okCount+"/"+s.total));meta.appendChild(acc);
+        meta.appendChild(span("f12 tt","✓"+s.okCount+"/"+s.total));
+        meta.appendChild(acc);
       }
       const stb=span("badge",s.completed?"完了":["","視聴中","マーク中","解説中","テスト中","シャドー中"][s.step||1]);
       stb.style.cssText=`background:${s.completed?"#1DB58A22":"#6C63FF22"};color:${s.completed?"#1DB58A":"#8B85FF"}`;
@@ -534,24 +534,20 @@ function renderSettings(){
   const bb=el("button","back-btn","←");bb.onclick=()=>set({page:"home"});
   hdr.appendChild(bb);hdr.appendChild(span("f16 fw6 tp","設定"));f.appendChild(hdr);
   const main=div("main");
+  main.appendChild(div("info","キーはこのブラウザにのみ保存されます。外部には送信されません。"));
 
-  main.appendChild(div("info","⚠ キーはこのブラウザにのみ保存されます。外部のサーバーには送信されません。"));
+  main.appendChild(lbl("Gemini APIキー（AI解説・テスト生成 ― 無料）"));
+  main.appendChild(inp("AIzaSy...",LS.get("gemini_key",""),e=>LS.set("gemini_key",e.target.value),"password"));
+  const gl=document.createElement("a");
+  gl.href="https://aistudio.google.com/apikey";gl.target="_blank";
+  gl.style.cssText="font-size:12px;color:#8B85FF;margin-top:4px;display:block";
+  gl.textContent="→ aistudio.google.com でキーを取得（無料）";
+  main.appendChild(gl);
 
-  // Anthropic
-  main.appendChild(lbl("Anthropic APIキー（AI解説・テスト生成に必要）"));
-  main.appendChild(inp("sk-ant-...",LS.get("anthropic_key",""),e=>LS.set("anthropic_key",e.target.value),"password"));
-  const aLink=document.createElement("a");
-  aLink.href="https://console.anthropic.com";aLink.target="_blank";
-  aLink.style.cssText="font-size:12px;color:#8B85FF;margin-top:4px;display:block";
-  aLink.textContent="→ console.anthropic.com でキーを取得";
-  main.appendChild(aLink);
-
-  // GCP
-  main.appendChild(lbl("Google Cloud TTS（音声生成・省略可）"));
+  main.appendChild(lbl("Google Cloud TTSキー（音声生成 ― 無料枠あり・省略可）"));
   main.appendChild(inp("AIzaSy...",LS.get("gcp_key",""),e=>LS.set("gcp_key",e.target.value),"password"));
 
-  // OAI
-  main.appendChild(lbl("OpenAI Whisper（音声ファイル文字起こし・省略可）"));
+  main.appendChild(lbl("OpenAI Whisperキー（音声ファイル文字起こし ― 省略可）"));
   main.appendChild(inp("sk-proj-...",LS.get("oai_key",""),e=>LS.set("oai_key",e.target.value),"password"));
 
   const sb=btn("bt bfull","保存する",()=>{sb.textContent="✓ 保存しました";setTimeout(()=>sb.textContent="保存する",2000);});
@@ -567,29 +563,25 @@ function renderSession(){
   const ht=span("f15 fw6 tp",S.title||"新しいセッション");
   ht.style.cssText="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 8px";
   hdr.appendChild(ht);f.appendChild(hdr);
-
   const main=div("main");
   main.appendChild(stepNav());
 
-  // ── STEP 1: 視聴 ──
+  // ── STEP 1 ──
   if(S.step===1){
     if(S.completed){
       const dp=div("done-panel mb12");
-      dp.appendChild(p("f13 tt fw6 mb8","✓ 完了済み — いつでも再開できます"));
+      dp.appendChild(p("f13 tt fw6 mb8","✓ 完了済み"));
       const sr=div("row gap8");
-      [["📝 テスト再挑戦",()=>{resetTest();set({step:4});}],
-       ["🗣 シャドー",()=>set({step:5})],
-       ["🔍 解説を見る",()=>set({step:3})]
-      ].forEach(([l,fn])=>{const b=el("button","shortcut-btn",l);b.onclick=fn;sr.appendChild(b);});
+      [["📝 テスト再挑戦",()=>{resetTest();set({step:4});}],["🗣 シャドー",()=>set({step:5})],["🔍 解説",()=>set({step:3})]].forEach(([l,fn])=>{
+        const b=el("button","shortcut-btn",l);b.onclick=fn;sr.appendChild(b);
+      });
       dp.appendChild(sr);main.appendChild(dp);
     }
-
     main.appendChild(lbl("タイトル"));
     main.appendChild(inp("例：TED Talk - The power of vulnerability",S.title,e=>S.title=e.target.value));
-
     main.appendChild(lbl("音源を選ぶ"));
     const tabs=div("row gap8 wrap");
-    [["youtube","YouTube"],["file","ファイル"],["ai","AI生成"]].forEach(([m,l])=>{
+    [["youtube","YouTube"],["file","ファイル"]].forEach(([m,l])=>{
       const b=el("button","tab"+(S.sourceMode===m?" on":""),l);b.onclick=()=>set({sourceMode:m,error:""});tabs.appendChild(b);
     });
     main.appendChild(tabs);
@@ -600,15 +592,10 @@ function renderSession(){
       r.appendChild(ui);r.appendChild(btn("ba","読み込む",loadYoutube));main.appendChild(r);
       if(S.loading)main.appendChild(p("f13 tm mt8",S.loading));
       if(S.error)main.appendChild(p("err mt8",S.error));
-      if(S.videoId){
-        main.appendChild(ytBlock("ytpl"));
-        main.appendChild(p("f12 tm mt8","↑ まず動画を見てください"));
-      }
-      main.appendChild(lbl("スクリプト（自動取得 or 手動入力）"));
-      const t=ta("字幕が取得できなかった場合はここに貼り付けてください",S.script,e=>{S.script=e.target.value;S.sentences=splitSents(e.target.value);autoSave();},6);
-      main.appendChild(t);
+      if(S.videoId){main.appendChild(ytBlock("ytpl"));main.appendChild(p("f12 tm mt8","↑ まず動画を見てください"));}
+      main.appendChild(lbl("スクリプト（自動取得 or 手動入力・編集可）"));
+      main.appendChild(ta("字幕が取得できなかった場合はここに貼り付けてください",S.script,e=>{S.script=e.target.value;S.sentences=splitSents(e.target.value);autoSave();},6));
     }
-
     if(S.sourceMode==="file"){
       const fl=el("label","btn bg","📂 音声・動画ファイルを選択");fl.style.display="inline-block";
       const fi=document.createElement("input");fi.type="file";fi.accept="audio/*,video/*";fi.style.display="none";
@@ -617,115 +604,92 @@ function renderSession(){
       if(S.loading)main.appendChild(p("f13 tt mt8",S.loading));
       if(S.error)main.appendChild(p("err mt8",S.error));
       if(S.audioUrl)main.appendChild(audioBlock());
-      if(S.script){
-        main.appendChild(lbl("スクリプト（編集可）"));
-        main.appendChild(ta("",S.script,e=>{S.script=e.target.value;S.sentences=splitSents(e.target.value);autoSave();},6));
-      }
+      main.appendChild(lbl("スクリプト（自動文字起こし or 手動入力・編集可）"));
+      main.appendChild(ta("スクリプトを入力してください",S.script,e=>{S.script=e.target.value;S.sentences=splitSents(e.target.value);autoSave();},6));
     }
-
-    if(S.sourceMode==="ai"){
-      main.appendChild(p("f13 ts","タイトルにトピックを入力してから生成してください。"));
-      if(S.error)main.appendChild(p("err mt8",S.error));
-      main.appendChild(btn("ba bfull mt8",S.loading||"✦ スクリプトと音声を生成",generateScript,!!S.loading));
-      if(S.script){
-        const sc=div("card mt12 col gap8");
-        sc.appendChild(p("f13 ts lh17",S.script.slice(0,300)+(S.script.length>300?"...":"")));
-        if(S.audioUrl)sc.appendChild(audioBlock());
-        main.appendChild(sc);
-      }
-    }
-
     const canNext=(S.script||"").trim().length>0;
-    const nb=btn("bt bfull",S.sentences.length?"次へ：一文ずつマークする →":"スクリプトを入力してください",()=>set({step:2}),!canNext);
+    const nb=btn("bt bfull","次へ：一文ずつマークする →",()=>set({step:2}),!canNext);
     nb.style.marginTop="8px";main.appendChild(nb);
   }
 
-  // ── STEP 2: マーク ──
+  // ── STEP 2 ──
   if(S.step===2){
     const okC=Object.values(S.results).filter(v=>v==="ok").length;
     const ngC=Object.values(S.results).filter(v=>v==="ng").length;
     const tot=S.sentences.length;
     const marked=okC+ngC;
     const allDone=marked===tot&&tot>0;
-
     const mb=mediaBlock("ytpl");if(mb)main.appendChild(mb);
-
     const pbar=div("pbar");const pf=div("pfill");pf.style.width=(tot?Math.round((marked/tot)*100):0)+"%";pbar.appendChild(pf);main.appendChild(pbar);
-
     const hint=div("info");
-    hint.innerHTML="聴きながら一文ずつ選んでください。<br><b style='color:#1DB58A'>✓ わかった</b> / <b style='color:#E8533A'>✗ わからない</b><br>わからない場合は<b>原因のタグも選ぶ</b>とテストが最適化されます。";
+    hint.innerHTML="聴きながら一文ずつ選んでください。<b style='color:#1DB58A'>✓ わかった</b> / <b style='color:#E8533A'>✗ わからない</b><br>✗の文には<b>原因タグ</b>も選ぶとテストが最適化されます。タップで切り替え。";
     main.appendChild(hint);
-
     const sl=div("col gap8");
     S.sentences.forEach((s,i)=>{
       const v=S.results[i];
-      const item=div("col gap0");item.style.gap="0";
-
+      const wrap=div("col");wrap.style.gap="0";
       const row=div("sent"+(v==="ok"?" ok":v==="ng"?" ng":""));
       const mark=div("smark"+(v==="ok"?" ok":v==="ng"?" ng":""),v==="ok"?"✓":v==="ng"?"✗":String(i+1));
       const txt=p("stext tp",s);
-
       row.onclick=()=>{
         if(!v)markSent(i,"ok");
         else if(v==="ok")markSent(i,"ng");
         else{delete S.results[i];render();autoSave();}
       };
-
       const btns=div("col gap4");btns.style.flexShrink="0";
       const ob=el("button","","✓");ob.style.cssText="background:transparent;border:1px solid #1DB58A;border-radius:6px;color:#1DB58A;width:28px;height:28px;font-size:13px;cursor:pointer";
       ob.onclick=e=>{e.stopPropagation();markSent(i,"ok");};
       const nb2=el("button","","✗");nb2.style.cssText="background:transparent;border:1px solid #E8533A;border-radius:6px;color:#E8533A;width:28px;height:28px;font-size:13px;cursor:pointer";
       nb2.onclick=e=>{e.stopPropagation();markSent(i,"ng");};
       btns.appendChild(ob);btns.appendChild(nb2);
-      row.appendChild(mark);row.appendChild(txt);row.appendChild(btns);
-      item.appendChild(row);
-
-      // Show reason tags only for NG sentences
+      row.appendChild(mark);row.appendChild(txt);row.appendChild(btns);wrap.appendChild(row);
       if(v==="ng"){
-        const rt=reasonTags(i);
+        const rt=div("row gap6 wrap");
         rt.style.cssText="padding:8px 14px 10px;background:#E8533A08;border:1px solid #E8533A22;border-top:none;border-radius:0 0 10px 10px";
-        item.appendChild(rt);
+        REASONS.forEach(r=>{
+          const on=(S.reasons[i]||{})[r.id];
+          const b=el("button","rtag "+r.cls+(on?" on":""),r.label);
+          b.onclick=e=>{e.stopPropagation();toggleReason(i,r.id);};
+          rt.appendChild(b);
+        });
+        wrap.appendChild(rt);
       }
-      sl.appendChild(item);
+      sl.appendChild(wrap);
     });
     main.appendChild(sl);
-
-    main.appendChild(p("f12 tm","タップでわかった→わからない→未マーク と切り替わります"));
-
     if(allDone){
       const sr=div("row gap8 mt8");
       sr.appendChild(span("f13 tt fw6","✓ "+okC+"文"));sr.appendChild(span("f13 tc fw6","✗ "+ngC+"文"));
       main.appendChild(sr);
-      main.appendChild(btn("ba bfull mt8","AI解説を見る →",()=>{ goToAnalysis(); }));
+      main.appendChild(btn("ba bfull mt8","次へ：解説を見る →",()=>{
+        S.step=3;render();autoSave();
+        setTimeout(async()=>{
+          if(!geminiKey())return;
+          const ng=S.sentences.map((_,i)=>i).filter(i=>S.results[i]==="ng"&&!S.analyses[i]);
+          for(const i of ng)await analyzeOne(i);
+        },100);
+      }));
     }
   }
 
-  // ── STEP 3: 解説 ──
+  // ── STEP 3 ──
   if(S.step===3){
     const mb=mediaBlock("ytpl");if(mb)main.appendChild(mb);
     const ngIdxs=S.sentences.map((_,i)=>i).filter(i=>S.results[i]==="ng");
-
     if(!ngIdxs.length){
       main.appendChild(div("card center","わからなかった文がありません！"));
-      main.appendChild(btn("ba bfull mt8","テストへ →",buildTest));
     }else{
-      // Auto-analyze button
       const anyUnanalyzed=ngIdxs.some(i=>!S.analyses[i]);
-      if(anyUnanalyzed&&!S.loading){
-        main.appendChild(btn("bam bfull","✦ まとめて全文解析する",async()=>{
-          if(!anthropicKey())return set({error:"設定からAnthropicのAPIキーを入力してください"});
-          set({loading:"解析中...",error:""});
-          await analyzeAll();
-          set({loading:""});
-        }));
+      if(!geminiKey()){
+        main.appendChild(noKeyBox());
+      }else if(anyUnanalyzed&&!S.loading){
+        main.appendChild(btn("bam bfull","✦ まとめてAI解析する",analyzeAll));
       }
       if(S.loading)main.appendChild(p("f13 tm",S.loading));
       if(S.error)main.appendChild(p("err",S.error));
 
       ngIdxs.forEach(i=>{
         const item=div("card col gap8");
-
-        // Sentence + reason tags
         const sh=div("row gap8");
         const mark=div("smark ng","✗");mark.style.flexShrink="0";
         sh.appendChild(mark);
@@ -737,58 +701,133 @@ function renderSession(){
         }
         item.appendChild(sh);
 
-        // Reason tags recap
+        // Reason tags
         const r=S.reasons[i]||{};
-        const activeReasons=REASONS.filter(rr=>r[rr.id]);
-        if(activeReasons.length){
+        const activeR=REASONS.filter(rr=>r[rr.id]);
+        if(activeR.length){
           const rrow=div("row gap6 wrap");
-          activeReasons.forEach(rr=>{const t=span("rtag "+rr.cls+" on",rr.label);rrow.appendChild(t);});
+          activeR.forEach(rr=>rrow.appendChild(span("rtag "+rr.cls+" on",rr.label)));
           item.appendChild(rrow);
         }
 
-        // Analysis
+        // AI analysis
         const ana=S.analyses[i];
         if(ana==="__loading__"){
           item.appendChild(p("f13 tm","解析中..."));
-        }else if(ana&&!ana.startsWith("エラー")){
+        }else if(ana&&ana!=="__no_key__"&&!ana.startsWith("エラー")){
           const ab=div("abox");
-          ab.appendChild(p("f12 ta fw6 mb8","🔍 AI解説"));
+          ab.appendChild(p("f12 ta fw6 mb4","🔍 AI解説"));
           ab.appendChild(p("f13 ts lh17",ana));
           item.appendChild(ab);
-        }else{
-          if(ana)item.appendChild(p("f12 tc",ana));
-          const ab2=btn("bam bsm mt6","✦ この文を解説",()=>analyzeOne(i));
-          item.appendChild(ab2);
+        }else if(geminiKey()&&!ana){
+          item.appendChild(btn("bam bsm mt6","✦ この文を解説",()=>analyzeOne(i)));
         }
+
+        // Manual memo (always available)
+        const memoKey=i;
+        const memo=S.manualAnalyses[memoKey]||"";
+        const memoArea=ta("自分でメモを書く（音変化・意味など）",memo,e=>{
+          S.manualAnalyses[memoKey]=e.target.value;autoSave();
+        },2);
+        memoArea.style.marginTop="8px";memoArea.style.fontSize="13px";
+        item.appendChild(memoArea);
         main.appendChild(item);
       });
+    }
 
-      const allAnalyzed=ngIdxs.every(i=>S.analyses[i]&&S.analyses[i]!=="__loading__"&&!S.analyses[i].startsWith("エラー"));
-      if(allAnalyzed){
-        main.appendChild(btn("ba bfull mt8","テストに挑戦する →",()=>{
-          if(S.testItems.length)set({step:4,testAnswers:{},testChecked:{}});
-          else buildTest();
-        }));
-      }
+    const allAnalyzed=ngIdxs.every(i=>{
+      const a=S.analyses[i];
+      return a&&a!=="__loading__"&&a!=="__no_key__"&&!a.startsWith("エラー");
+    });
+    const hasMemos=ngIdxs.some(i=>S.manualAnalyses[i]);
+
+    if(allAnalyzed||hasMemos||!geminiKey()){
+      main.appendChild(btn("ba bfull mt8","テストに挑戦する →",()=>{
+        if(S.testItems.length)set({step:4});
+        else if(geminiKey())buildTestAI();
+        else set({step:4,testInputMode:"manual"});
+      }));
     }
   }
 
-  // ── STEP 4: テスト ──
+  // ── STEP 4 ──
   if(S.step===4){
-    if(S.loading){main.appendChild(p("f13 tm",S.loading));if(S.error)main.appendChild(p("err",S.error));f.appendChild(main);return f;}
-    if(S.error)main.appendChild(p("err",S.error));
+    if(S.loading){main.appendChild(p("f13 tm",S.loading));if(S.error&&S.error!=="__no_key__")main.appendChild(p("err",S.error));f.appendChild(main);return f;}
 
+    // No test yet
     if(!S.testItems.length){
-      main.appendChild(btn("ba bfull","テストを生成する",buildTest));
+      if(!geminiKey()||S.error==="__no_key__"){
+        main.appendChild(noKeyBox());
+        main.appendChild(p("f13 ts mt8","手動でテストを作成するか、キーを設定してAI生成できます。"));
+      }
+
+      // Input mode toggle
+      if(geminiKey()){
+        const tabs=div("row gap8 mb12");
+        [["auto","AIで自動生成"],["manual","手動で作る"]].forEach(([m,l])=>{
+          const b=el("button","tab"+(S.testInputMode===m?" on":""),l);b.onclick=()=>set({testInputMode:m,error:""});tabs.appendChild(b);
+        });
+        main.appendChild(tabs);
+      }else{
+        set({testInputMode:"manual"});
+      }
+
+      if(S.testInputMode==="auto"&&geminiKey()){
+        if(S.error)main.appendChild(p("err mt8",S.error));
+        main.appendChild(btn("ba bfull","✦ AIでテストを生成する",buildTestAI));
+      }
+
+      if(S.testInputMode==="manual"||(S.error==="__no_key__")){
+        main.appendChild(lbl("手動テスト作成"));
+        main.appendChild(p("f13 ts mb8","わからなかった文から問題と答えを入力してください。"));
+
+        // Show NG sentences for reference
+        const ngIdxs=S.sentences.map((_,i)=>i).filter(i=>S.results[i]==="ng");
+        if(ngIdxs.length){
+          const refBox=div("card col gap6 mb12");
+          refBox.appendChild(p("f12 tm mb4","参考：わからなかった文"));
+          ngIdxs.forEach(i=>{
+            const r=p("f13 ts lh17",S.sentences[i]);
+            const copyBtn=el("button","","📋");
+            copyBtn.style.cssText="background:transparent;border:none;color:#555A72;font-size:14px;cursor:pointer;margin-left:6px";
+            copyBtn.onclick=()=>navigator.clipboard?.writeText(S.sentences[i]);
+            const rr=div("row gap6");rr.appendChild(r);rr.appendChild(copyBtn);
+            refBox.appendChild(rr);
+          });
+          main.appendChild(refBox);
+        }
+
+        // Manual items
+        if(!S.manualItems.length)S.manualItems=[{q:"",a:"",hint:""}];
+        S.manualItems.forEach((item,idx)=>{
+          const box=div("manual-q col gap8");
+          box.appendChild(p("f12 tm","問題 "+(idx+1)));
+          const qi=ta("問題文（例：She's ___ leave tomorrow.）",item.q,e=>{S.manualItems[idx].q=e.target.value;},2);
+          box.appendChild(qi);
+          const ai=inp("答え（例：gonna）",item.a,e=>S.manualItems[idx].a=e.target.value);
+          ai.style.marginTop="6px";box.appendChild(ai);
+          const hi=inp("ヒント・メモ（省略可）",item.hint,e=>S.manualItems[idx].hint=e.target.value);
+          hi.style.marginTop="6px";box.appendChild(hi);
+          if(S.manualItems.length>1){
+            const db=btn("bg bsm mt6","削除",()=>removeManualItem(idx));
+            box.appendChild(db);
+          }
+          main.appendChild(box);
+        });
+        main.appendChild(btn("bg bsm","＋ 問題を追加",addManualItem));
+        main.appendChild(btn("bt bfull mt8","テストを作成する",saveManualTest));
+      }
       f.appendChild(main);return f;
     }
 
+    // Test exists — show view mode toggle and quiz/list
     const checkedC=Object.keys(S.testChecked).length;
     const totalT=S.testItems.length;
     const correctC=Object.values(S.testChecked).filter(v=>v==="ok").length;
     const allDone=checkedC===totalT&&totalT>0;
 
-    if(allDone){
+    // Score
+    if(allDone&&S.testMode==="quiz"){
       const sc=div("card col gap8 center");
       sc.appendChild(p("f20 fw7 tac",""+correctC+"/"+totalT+" 正解"));
       sc.appendChild(p("f13 ts",correctC===totalT?"パーフェクト！🎉":correctC>=totalT*0.7?"よくできました！":"もう一度挑戦しましょう"));
@@ -798,66 +837,87 @@ function renderSession(){
       sc.appendChild(rr);main.appendChild(sc);
     }
 
-    // Mode toggle
-    const mt=div("row gap8 mb12");
-    const fb=el("button","tab"+(S.testMode==="fill"?" on":""),"穴埋め");fb.onclick=()=>set({testMode:"fill",testAnswers:{},testChecked:{}});
-    const cb=el("button","tab"+(S.testMode==="choice"?" on":""),"4択");cb.onclick=()=>set({testMode:"choice",testAnswers:{},testChecked:{}});
-    mt.appendChild(fb);mt.appendChild(cb);main.appendChild(mt);
-
-    S.testItems.forEach((item,idx)=>{
-      const qc=div("qcard col gap8");
-      const checked=S.testChecked[idx];
-
-      // Type badge
-      qc.appendChild(testTypeBadge(item.type||"fill"));
-
-      if(S.testMode==="fill"||(item.type==="sound"&&S.testMode==="fill")){
-        const parts=(item.blank_sentence||item.sentence.replace(item.answer,"___")).split("___");
-        const sent=div("qsent");
-        sent.appendChild(document.createTextNode(parts[0]||""));
-        const fi=el("input","fill-i"+(checked==="ok"?" ok":checked==="ng"?" ng":""));
-        fi.placeholder="入力";fi.value=S.testAnswers[idx]||"";
-        fi.oninput=e=>S.testAnswers[idx]=e.target.value;
-        fi.onkeydown=e=>{if(e.key==="Enter")checkFill(idx);};
-        if(checked)fi.disabled=true;
-        sent.appendChild(fi);
-        if(parts[1])sent.appendChild(document.createTextNode(parts[1]));
-        qc.appendChild(sent);
-        if(checked==="ng")qc.appendChild(p("f13 tc","正解："+item.answer));
-        if(checked&&item.explanation)qc.appendChild(p("f12 tm mt6",item.explanation));
-        if(!checked)qc.appendChild(btn("ba bsm","確認",()=>checkFill(idx)));
-      }else{
-        qc.appendChild(p("qsent",(item.blank_sentence||item.sentence.replace(item.answer,"＿＿＿")).replace("___","＿＿＿")));
-        const cs=div("choices");
-        (item.choices||[]).forEach(ch=>{
-          const b=el("button","ch",ch);
-          if(checked){
-            if(ch===item.answer)b.className="ch ok";
-            else if(ch===S.testAnswers[idx])b.className="ch ng";
-            b.disabled=true;
-          }else{b.onclick=()=>checkChoice(idx,ch);}
-          cs.appendChild(b);
-        });
-        qc.appendChild(cs);
-        if(checked&&item.explanation)qc.appendChild(p("f12 tm mt6",item.explanation));
-      }
-      if(item.ja)qc.appendChild(p("f12 tm","ヒント："+item.ja));
-      main.appendChild(qc);
+    // View mode toggle
+    const vt=div("row gap8 mb12");
+    [["quiz","テスト形式"],["list","リスト確認"]].forEach(([m,l])=>{
+      const b=el("button","tab"+(S.testMode===m?" on":""),l);b.onclick=()=>set({testMode:m});vt.appendChild(b);
     });
+    // Reset button
+    const rb2=btn("bg bsm","やり直す",()=>{resetTest();set({testItems:[],manualItems:[]});});
+    vt.appendChild(rb2);
+    main.appendChild(vt);
 
-    if(!allDone){
-      main.appendChild(btn("bt bfull","シャドーイングへ →",goShadow));
+    // ── List view ──
+    if(S.testMode==="list"){
+      main.appendChild(p("f13 ts mb8","作成されたテスト問題の一覧です。"));
+      S.testItems.forEach((item,idx)=>{
+        const li=div("tlist-item");
+        const num=div("tlist-num",String(idx+1));
+        const body=div("tlist-body");
+        // Type badge
+        const r=REASONS.find(x=>x.full===item.type)||{tcls:"tt-f"};
+        body.appendChild(span("ttype "+r.tcls,(item.type==="vocab"?"単語":item.type==="phrase"?"熟語":item.type==="sound"?"音変化":item.type==="grammar"?"文法":"穴埋め")));
+        body.appendChild(p("tlist-q",item.blank_sentence||item.sentence));
+        body.appendChild(p("tlist-a","答え："+item.answer));
+        if(item.ja)body.appendChild(p("tlist-ja","ヒント："+item.ja));
+        if(item.explanation)body.appendChild(p("tlist-ja","解説："+item.explanation));
+        li.appendChild(num);li.appendChild(body);
+        main.appendChild(li);
+      });
+      main.appendChild(btn("bt bfull mt8","シャドーイングへ →",goShadow));
+    }
+
+    // ── Quiz view ──
+    if(S.testMode==="quiz"){
+      S.testItems.forEach((item,idx)=>{
+        const qc=div("qcard col gap8");
+        const checked=S.testChecked[idx];
+        // Type badge
+        const r2=REASONS.find(x=>x.full===item.type)||{tcls:"tt-f"};
+        qc.appendChild(span("ttype "+r2.tcls,(item.type==="vocab"?"単語":item.type==="phrase"?"熟語":item.type==="sound"?"音変化":item.type==="grammar"?"文法":"穴埋め")));
+
+        const hasChoices=item.choices&&item.choices.length>0;
+        if(hasChoices){
+          qc.appendChild(p("qsent",(item.blank_sentence||item.sentence).replace("___","＿＿＿")));
+          const cs=div("choices");
+          item.choices.forEach(ch=>{
+            const b=el("button","ch",ch);
+            if(checked){
+              if(ch===item.answer)b.className="ch ok";
+              else if(ch===S.testAnswers[idx])b.className="ch ng";
+              b.disabled=true;
+            }else b.onclick=()=>checkChoice(idx,ch);
+            cs.appendChild(b);
+          });
+          qc.appendChild(cs);
+        }else{
+          const parts=(item.blank_sentence||item.sentence.replace(item.answer,"___")).split("___");
+          const sent=div("qsent");
+          sent.appendChild(document.createTextNode(parts[0]||""));
+          const fi=el("input","fill-i"+(checked==="ok"?" ok":checked==="ng"?" ng":""));
+          fi.placeholder="入力";fi.value=S.testAnswers[idx]||"";
+          fi.oninput=e=>S.testAnswers[idx]=e.target.value;
+          fi.onkeydown=e=>{if(e.key==="Enter")checkFill(idx);};
+          if(checked)fi.disabled=true;
+          sent.appendChild(fi);
+          if(parts[1])sent.appendChild(document.createTextNode(parts[1]));
+          qc.appendChild(sent);
+          if(checked==="ng")qc.appendChild(p("f13 tc","正解："+item.answer));
+          if(!checked)qc.appendChild(btn("ba bsm mt6","確認",()=>checkFill(idx)));
+        }
+        if(checked&&item.explanation)qc.appendChild(p("f12 tm mt6",item.explanation));
+        if(item.ja)qc.appendChild(p("f12 tm","ヒント："+item.ja));
+        main.appendChild(qc);
+      });
+      if(!allDone)main.appendChild(btn("bt bfull","シャドーイングへ →",goShadow));
     }
   }
 
-  // ── STEP 5: シャドーイング ──
+  // ── STEP 5 ──
   if(S.step===5){
     if(S.loading){main.appendChild(p("f13 tm",S.loading));f.appendChild(main);return f;}
-
     main.appendChild(p("f13 ts lh17","音源を再生しながら0.5秒遅れて声に出しましょう。赤い文を重点的に練習してください。"));
-
     const mb=mediaBlock("ytpl");if(mb)main.appendChild(mb);
-
     main.appendChild(lbl("スクリプト（赤=わからなかった文）"));
     const sv=div("card");sv.style.cssText="font-size:15px;line-height:2.2;border-radius:12px;padding:20px;border:1px solid #2E3248;background:#1E2235";
     S.sentences.forEach((s,i)=>{
@@ -870,21 +930,23 @@ function renderSession(){
 
     const ngIdxs=S.sentences.map((_,i)=>i).filter(i=>S.results[i]==="ng");
     if(ngIdxs.length){
-      main.appendChild(lbl("わからなかった文の解説（復習用）"));
+      main.appendChild(lbl("わからなかった文（復習用）"));
       ngIdxs.forEach(i=>{
         const item=div("card col gap8");
         item.appendChild(p("f14 lh17 tc",S.sentences[i]));
         const r=S.reasons[i]||{};
-        const activeR=REASONS.filter(rr=>r[rr.id]);
-        if(activeR.length){const rrow=div("row gap6 wrap");activeR.forEach(rr=>{rrow.appendChild(span("rtag "+rr.cls+" on",rr.label));});item.appendChild(rrow);}
-        if(S.analyses[i]&&!S.analyses[i].startsWith("エラー")&&S.analyses[i]!=="__loading__"){
-          const ab=div("abox mt6");ab.appendChild(p("f13 ts lh17",S.analyses[i]));item.appendChild(ab);
+        const ar=REASONS.filter(rr=>r[rr.id]);
+        if(ar.length){const rrow=div("row gap6 wrap");ar.forEach(rr=>rrow.appendChild(span("rtag "+rr.cls+" on",rr.label)));item.appendChild(rrow);}
+        const ana=S.analyses[i];
+        if(ana&&ana!=="__loading__"&&ana!=="__no_key__"&&!ana.startsWith("エラー")){
+          const ab=div("abox mt6");ab.appendChild(p("f13 ts lh17",ana));item.appendChild(ab);
         }
-        if(gcpKey()){item.appendChild(btn("bg bsm mt6","▶ 発音を聴く",async()=>{try{new Audio(await tts(S.sentences[i],0.85)).play();}catch{}},false));}
+        const memo=S.manualAnalyses[i];
+        if(memo){const mb2=div("abox mt6");mb2.style.borderColor="#6C63FF";mb2.appendChild(p("f13 ts lh17",memo));item.appendChild(mb2);}
+        if(gcpKey())item.appendChild(btn("bg bsm mt6","▶ 発音を聴く",async()=>{try{new Audio(await tts(S.sentences[i],0.85)).play();}catch{}}));
         main.appendChild(item);
       });
     }
-
     const sc=div("col gap8 mt8");
     sc.appendChild(lbl("他のメニュー"));
     const sr=div("row gap8");
@@ -898,21 +960,11 @@ function renderSession(){
   f.appendChild(main);return f;
 }
 
-function goToAnalysis(){
-  S.step=3;render();autoSave();
-  // auto kick off all analyses
-  setTimeout(async()=>{
-    if(!anthropicKey())return;
-    const ngIdxs=S.sentences.map((_,i)=>i).filter(i=>S.results[i]==="ng"&&!S.analyses[i]);
-    for(const i of ngIdxs)await analyzeOne(i);
-  },100);
-}
-
-// ── Main render ───────────────────────────────────────────────
 function render(){
   document.getElementById("app").innerHTML="";
-  const frag=S.page==="home"?renderHome():S.page==="settings"?renderSettings():renderSession();
-  document.getElementById("app").appendChild(frag);
+  document.getElementById("app").appendChild(
+    S.page==="home"?renderHome():S.page==="settings"?renderSettings():renderSession()
+  );
 }
 
 if("serviceWorker"in navigator){
