@@ -1,32 +1,39 @@
-// バージョンを変えるたびに自動でキャッシュが更新される
-const CACHE_VERSION = "seichou-v2";
-const ASSETS = ["/", "/index.html", "/manifest.json"];
+// バージョンを上げるたびに古いキャッシュが自動削除される
+const VERSION = "seichou-v3";
+const STATIC = ["/", "/index.html", "/manifest.json"];
 
-// インストール時：新しいキャッシュを作る
 self.addEventListener("install", e => {
   e.waitUntil(
-    caches.open(CACHE_VERSION).then(c => c.addAll(ASSETS))
+    caches.open(VERSION).then(c => c.addAll(STATIC))
   );
-  self.skipWaiting(); // すぐに有効化
+  self.skipWaiting();
 });
 
-// 有効化時：古いキャッシュを全部削除
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))
     )
   );
-  self.clients.claim(); // 開いているページもすぐ更新
+  self.clients.claim();
 });
 
-// fetch時：ネットワーク優先、失敗したらキャッシュ
+// ネットワーク優先、失敗時のみキャッシュ
+// → コードを更新したら必ず最新版が読まれる
 self.addEventListener("fetch", e => {
+  // API通信はキャッシュしない
+  if (e.request.url.includes("api.anthropic.com") ||
+      e.request.url.includes("googleapis.com") ||
+      e.request.url.includes("openai.com") ||
+      e.request.url.includes("youtube.com")) {
+    e.respondWith(fetch(e.request));
+    return;
+  }
   e.respondWith(
     fetch(e.request)
       .then(res => {
         const clone = res.clone();
-        caches.open(CACHE_VERSION).then(c => c.put(e.request, clone));
+        caches.open(VERSION).then(c => c.put(e.request, clone));
         return res;
       })
       .catch(() => caches.match(e.request))
